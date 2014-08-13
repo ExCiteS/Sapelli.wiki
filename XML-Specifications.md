@@ -27,7 +27,7 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 [&lt;Multilist&gt;](#Multilist)<br/>
 [&lt;Item&gt;](#Item)<br/>
 
-<br/><br/><br/><br/><br/><br/><br/>
+<br/><br/><br/><br/><br/>
 
 
 <a name="SapelliCollectorProject"></a>
@@ -38,7 +38,7 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 | id         | Yes      | Unsigned Integers (24 bit) | n/a           |
 | name       | Yes      | Any String                 | n/a           |
 | format     | No       | Unsigned Integers          | 2             |
-| variant    | No       | Any String                 | Null          |
+| variant    | No       | Any String                 | null          |
 | version    | No       | Any String                 | 0             |
 | startForm  | No       | Any String (id of a Form)  | (first form)  |
 
@@ -46,5 +46,24 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 <a name="Form"></a>
 ### &lt;Form&gt;
 
+| Attribute             | Required | Values                                | Default Value   |
+| ----------------------|----------| ------------------------------------- |-----------------|
+| id                    | Yes      | Any unique String                     | n/a             |
+| schema-version        | No       | Any Integer                           | 0               |
+| storeEndTime          | No       | true|false                            | false           |
+| startField            | No       | Any String (id of a Field)            | (first field)   |
+| clickAnimation        | No       | true, false                           | true            |
+| screenTransition      | No       | none, vertical, horizontal            | none            |
+| obfuscateMediaFiles   | No       | true, false                           | false           |
+| next                  | No       | loopform, exitapp, prevform           | “loopform”      |
+| saveSound             | No       | Relative path to sound file           | null            |
+| saveVibrate           | No       | true, false                           | true            |
+| forwardButtonImg      | No       | Relative Path to Forward Button Image | null            |
+| cancelButtonImg       | No       | Relative Path to Cancel Button Image  | null            |
+| backButtonImg         | No       | Relative Path to Back Button Image    | null            |
+| buttonBackgroundColor | No       | Hex Colour String (e.g. #000000)      | "#BABABA" (grey)|
+| shortcutImage         | No       | Relative Path to Shortcut Button Image| null            |
+| singlePage            | No       | true, false                           | false           |
+ 
 <a name=""></a>
 ### &lt;Choice&gt; 
