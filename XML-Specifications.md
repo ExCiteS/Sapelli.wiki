@@ -65,7 +65,7 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 | shortcutImage         | No       | Relative Path to Shortcut Button Image| null            |
 | singlePage            | No       | true, false                           | false           |
  
-<a name=""></a>
+<a name="Choice"></a>
 ### &lt;Choice&gt; 
 
 | Attribute       | Required    | Values                                | Default Value   |
