@@ -4,14 +4,14 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 
 ### XML Reference
 
-[&lt;SapelliCollectorProject&gt;](#SapelliCollectorProject)<br/>
+[&lt;SapelliCollectorProject&gt;](#SapelliCollectorProject)<br/><br/>
 [&lt;Configuration&gt;](#Configuration)<br/>
 [&lt;Logging&gt;](#Logging)<br/>
 [&lt;Transmission&gt;](#Transmission)<br/>
 [&lt;DropboxUpload&gt;](#DropboxUpload)<br/>
 [&lt;HTTPUpload&gt;](#HTTPUpload)<br/>
 [&lt;SMSUpload&gt;](#SMSUpload)<br/>
-[&lt;Encryption&gt;](#Encryption)<br/>
+[&lt;Encryption&gt;](#Encryption)<br/><br/>
 [&lt;Form&gt;](#Form)<br/>
 [&lt;Page&gt;](#Page)<br/>
 [&lt;Choice&gt;](#Choice)<br/>
