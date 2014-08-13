@@ -67,3 +67,20 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
  
 <a name=""></a>
 ### &lt;Choice&gt; 
+
+| Attribute       | Required    | Values                                | Default Value   |
+| ----------------|-------------| ------------------------------------- |-----------------|
+| id              | Yes if root | Any String                            | n/a             |
+| value           | No          | Any String                            | =id             |
+| optional        | No          | true, false                           | false           |
+| jump            | No          | Any String (id of a Field)            | n/a             |
+| img             | No          | Relative Path to Image File           | n/a             |
+| backgroundColor | No          | Any String                            | n/a             |
+| cols            | No          | Any positive Integer                  | 1               |
+| rows            | No          | Any positive Integer                  | 2               |
+| noColumn        | No          | true, false                           | false           |
+| crossed         | No          | true, false                           | false           |
+| crossColor      | No          | Hex Colour String (e.g. #000000)      | "#A5FF0000" (Red with 65% alpha)|
+| showBack        | No          | true, false                           | true            |
+| showCancel      | No          | true, false                           | true            |
+| showForward     | No          | true, false                           | true            |
