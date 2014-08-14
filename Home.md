@@ -5,4 +5,4 @@ Sapelli is a new mobile data collection and sharing platform designed with a par
 
 
 ## Survey Elements & Design
-Due to the focus on low and non-literate users the initial priority was to make it as straightforward as possible to build pictorial decision trees and icon-driven interfaces. The inadequacy of the survey description languages used in other platforms led to the design of a new proprietary format based on Extensible Markup Language (XML). Find the XML Reference [here](XML Specifications).
+Due to the focus on low and non-literate users the initial priority was to make it as straightforward as possible to build pictorial decision trees and icon-driven interfaces. Documentation of the survey design format, based on Extensible Markup Language (XML), can be found [here](XML Specifications).
