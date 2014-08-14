@@ -29,7 +29,7 @@ Download our [Example Project](https://www.ucl.ac.uk/excites/software/sapelli/Tr
 [&lt;Multilist&gt;](#Multilist)<br/>
 [&lt;Item&gt;](#Item)<br/>
 
-<br/><br/><br/><br/><br/>
+<br/><br/><br/>
 
 
 <a name="SapelliCollectorProject"></a>
