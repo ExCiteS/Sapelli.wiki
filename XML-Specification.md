@@ -1,3 +1,5 @@
+Each project is a zip file – renamed to have a .sapelli extension – containing an XML file called PROJECT.xml which defines the structure of the project, as well as the pictorial icons (img folder) and sounds (snd folder) that are used in the user interface. 
+
 Decision trees are built by nesting &lt;Choice&gt; nodes, where the outermost node represents the first decision that must be made. Users navigate the decision space by repeatedly selecting a child node until they reach a leaf node, which represents a final selected value. This hierarchic description makes the structure of the decision space immediately apparent by looking at the XML code. Sapelli also supports conventional 
 textual forms — containing widgets like checkboxes, text fields, etc. In order to avoid repetition, "jumps" to another branch of the same decision tree are supported. Capturing of photos, audio recordings and location (with GPS coordinates) can easily be enabled by adding the corresponding XML tag.
 
