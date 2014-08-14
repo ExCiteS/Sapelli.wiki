@@ -2,7 +2,7 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 
 <img src="https://raw.githubusercontent.com/ExCiteS/Sapelli/master/Documentation/XML%20format/XML%20diagram.png"  width="400px" align="right"/>
 
-### XML Reference
+### XML Reference (version 2)
 
 [&lt;SapelliCollectorProject&gt;](#SapelliCollectorProject)<br/><br/>
 [&lt;Configuration&gt;](#Configuration)<br/>
@@ -107,6 +107,11 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 | storeProvider | No | true, false | false |
 | showBack | No | true, false | true |
 | showCancel | No | true, false | true |
+* When _startWithForm_=true the app will start listening for locations (using an appropriate LocationProvider  as defined by the _type_ attribute) at the start of the form, any new location is compared with the previous best one and stored as the new best one if it is better
+* When a _location_ field is reached the current best known location will be used if _waitAtField_ is not true and if it recent and accurate enough (as defined by the maxAge and maxAccuracyRadius attributes) and has an appropriate provider (as defined by the _type_ attribute)
+* When _waitAtField_=true the app will show the waiting screen and try to use each *new* location that is received after that point in time, if a location is received that is recent and accurate enough (as defined by the _maxAge_ and _maxAccuracyRadius_ attributes) and has an appropriate provider (as defined by the type attribute) it will be used and the app will move on to the next field
+* When no (good enough) location is received before the _timeout_ happens the app will use the best known location if _useBestKnownLocationOnTimeout_=true.
+
 
 <a name="Orientation"></a>
 ### &lt;Orientation&gt;
@@ -115,10 +120,17 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 | id | Yes | Any String | n/a |
 | optional | No | true, false | false |
 | jump | No | Any String (id of another Field) | n/a |
+| storeAzimuth | No | true, false | true |
 | storePitch | No | true, false | true |
 | storeRoll | No | true, false | true |
 | showBack | No | true, false | true |
 | showCancel | No | true, false | true |
+* Azimuth is the rotation around the Z axis, varying from 0° to 360°. 0° means the top of the device is pointing to magnetic North.
+* Pitch is the rotation around the X axis, varying from -90° to 90°. 90° mean the device is pointed to the ground, -90° means it is pointed to the sky.
+* Roll: Rotation around the Y axis, varying from -180° to 180°. 0° means the device is lying on its back (screen facing upwards), (-)180° means it is lying on its "face" (screen facing downwards).
+* More info: [http://developer.android.com/reference/android/hardware/SensorManager.html#getOrientation(float[], float[])](http://developer.android.com/reference/android/hardware/SensorManager.html#getOrientation(float[], float[]))
+
+
 
 <a name="Audio"></a>
 ### &lt;Audio&gt;
@@ -156,4 +168,3 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 | useNativeApp    | No       | true, false | false |
 | showBack        | No       | true, false | true |
 | showCancel      | No       | true, false | true |
-
