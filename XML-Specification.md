@@ -48,6 +48,51 @@ Download our [Example Project](https://www.ucl.ac.uk/excites/software/sapelli/Tr
 | startForm  | No       | Any String (id of a Form)  | (first form)  |
 
 
+<a name="Configuration"></a>
+### &lt;Configuration&gt;
+No Attributes.
+
+<a name="Logging"></a>
+### &lt;Logging&gt;
+| Attribute  | Required | Values      | Default Value |
+| -----------|----------| ----------- |---------------|
+| enabled    | No       | true, false | false         |
+
+<a name="Transmission"></a>
+### &lt;Transmission&gt;
+No Attributes.
+
+<a name="DropboxUpload"></a>
+### &lt;DropboxUpload&gt;
+| Attribute       | Required | Values      | Default Value |
+| ----------------|----------| ----------- |---------------|
+| enabled         | No       | true, false | false         |
+| allowMobileData | No       | true, false | false         |
+| allowRoaming    | No       | true, false | false         |
+
+<a name="HTTPUpload"></a>
+### &lt;HTTPUpload&gt;
+| Attribute       | Required | Values        | Default Value |
+| ----------------|----------| ------------- |---------------|
+| enabled         | No       | true, false   | false         |
+| server          | Yes      | Any valid URL | n/a           |
+| allowMobileData | No       | true, false   | false         |
+| allowRoaming    | No       | true, false   | false         |
+
+<a name="SMSUpload"></a>
+### &lt;SMSUpload&gt;
+| Attribute       | Required | Values        | Default Value |
+| ----------------|----------| ------------- |---------------|
+| enabled         | No       | true, false   | false         |
+| relay           | Yes      | Any valid pnone number | n/a  |
+| allowRoaming    | No       | true, false   | false         |
+
+<a name="Encryption"></a>
+### &lt;Encryption&gt;
+| Attribute       | Required | Values        | Default Value |
+| ----------------|----------| ------------- |---------------|
+| enabled         | No       | true, false   | false         |
+
 <a name="Form"></a>
 ### &lt;Form&gt;
 
