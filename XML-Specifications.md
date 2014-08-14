@@ -85,6 +85,23 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 | showCancel      | No          | true, false                           | true            |
 | showForward     | No          | true, false                           | true            |
 
+<a name="Audio"></a>
+### &lt;Audio&gt;
+| Attribute | Required | Values | Default value |
+| --- | --- | --- | --- |
+| id | Yes | Any String | n/a |
+| optional | No | true, false | false |
+| jump | No | Any String (id of another Field) | n/a |
+| max | No | positive Integer | 255 |
+| disableField | No | Relative Path to Image File | n/a |
+| startRecImg | No | Relative Path to Image File | n/a |
+| stopRecImg | No | Relative Path to Image File) | n/a |
+| backgroundColor | No | Colour String (e.g. #000000) | "#FFFFFF" |
+| useNativeApp | No | true, false | false |
+| showBack | No | true, false | true |
+| showCancel | No | true, false | true |
+| showForward | No | true, false | true |
+
 <a name="Photo"></a>
 ### &lt;Photo&gt;
 
