@@ -85,6 +85,30 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 | showCancel      | No          | true, false                           | true            |
 | showForward     | No          | true, false                           | true            |
 
+<a name="Location"></a>
+### &lt;Location&gt;
+| Attribute | Required | Values | Default value |
+| --- | --- | --- | --- |
+| id | Yes | Any String | n/a |
+| optional | No | true, false | false |
+| jump | No | Any String (id of another Field) | n/a |
+| type | No | any, GPS, network | GPS |
+| startWithForm | No | true, false | true |
+| waitAtField | No | true, false | false |
+| timeout | No | Any positive Integer (seconds) | 300s (5min) |
+| maxAge | No | Any positive Integer (seconds) | 600s (10min) |
+| maxAccuracyRadius | No | Any positive Float (meters) | 75.0m |
+| useBestKnownLocationOnTimeout | No | true, false | true |
+| doublePrecision | No | true, false | false |
+| storeAltitude | No | true, false | true |
+| storeBearing | No | true, false | false |
+| storeSpeed | No | true, false | false |
+| storeAccuracy | No | true, false | true |
+| storeProvider | No | true, false | false |
+| showBack | No | true, false | true |
+| showCancel | No | true, false | true |
+| showForward | No | true, false | true |
+
 <a name="Audio"></a>
 ### &lt;Audio&gt;
 | Attribute | Required | Values | Default value |
