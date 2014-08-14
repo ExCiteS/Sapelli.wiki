@@ -107,7 +107,18 @@ Decision trees, or conditional constructs in general, are built by nesting XML n
 | storeProvider | No | true, false | false |
 | showBack | No | true, false | true |
 | showCancel | No | true, false | true |
-| showForward | No | true, false | true |
+
+<a name="Orientation"></a>
+### &lt;Orientation&gt;
+| Attribute | Required | Values | Default value |
+| --- | --- | --- | --- |
+| id | Yes | Any String | n/a |
+| optional | No | true, false | false |
+| jump | No | Any String (id of another Field) | n/a |
+| storePitch | No | true, false | true |
+| storeRoll | No | true, false | true |
+| showBack | No | true, false | true |
+| showCancel | No | true, false | true |
 
 <a name="Audio"></a>
 ### &lt;Audio&gt;
