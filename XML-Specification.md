@@ -8,6 +8,7 @@ Download our [Example Project](https://www.ucl.ac.uk/excites/software/sapelli/Tr
 <img src="https://raw.githubusercontent.com/ExCiteS/Sapelli/master/Documentation/XML%20format/XML%20diagram.png"  width="400px" align="right"/>
 
 ### XML Reference (version 2)
+**Subject to change until final Sapelli v2.0 release**
 
 [&lt;SapelliCollectorProject&gt;](#SapelliCollectorProject)<br/><br/>
 [&lt;Configuration&gt;](#Configuration)<br/>
