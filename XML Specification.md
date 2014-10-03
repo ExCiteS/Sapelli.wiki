@@ -57,7 +57,7 @@ No Attributes.
 ### &lt;Logging&gt;
 | Attribute  | Required | Values      | Default Value |
 | -----------|----------| ----------- |---------------|
-| enabled    | No       | true, false | false         |
+| enabled    | No       | true, false | true          |
 
 <a name="Transmission"></a>
 ### &lt;Transmission&gt;
