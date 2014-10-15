@@ -1,6 +1,6 @@
 Sapelli Collector has the following folder structure:
 
-Sapelli project-related files are stored in Android's application specific folders. That folder is removed by the system when the application is uninstalled:<br/>
+All Sapelli project-related files are stored inside an Android application-specific folder. That folder is removed by the system when the application is uninstalled:<br/>
 _i.e. /mnt/sdcard/Android/data/uk.ac.ucl.excites.sapelli.collector/files_
 
 There we have:
