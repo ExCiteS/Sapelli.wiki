@@ -105,13 +105,17 @@ No Attributes.
 | startField            | No       | Any String (id of a Field)            | (first field)   |
 | clickAnimation        | No       | true, false                           | true            |
 | screenTransition      | No       | none, vertical, horizontal            | none            |
+| audioFeedback         | No       | none, long_click, sequential          | none            |
 | obfuscateMediaFiles   | No       | true, false                           | false           |
 | next                  | No       | loopform, exitapp, prevform           | “loopform”      |
 | saveSound             | No       | Relative path to sound file           | null            |
 | saveVibrate           | No       | true, false                           | true            |
 | forwardButtonImg      | No       | Relative Path to Forward Button Image | null            |
+| forwardButtonDesc     | No       | any String                            | "Forward"       |
 | cancelButtonImg       | No       | Relative Path to Cancel Button Image  | null            |
+| cancelButtonDesc      | No       | any String                            | "Cancel"        |
 | backButtonImg         | No       | Relative Path to Back Button Image    | null            |
+| backButtonDesc        | No       | any String                            | "Back"          |
 | buttonBackgroundColor | No       | Hex Colour String (e.g. #000000)      | "#BABABA" (grey)|
 | shortcutImage         | No       | Relative Path to Shortcut Button Image| null            |
 | singlePage            | No       | true, false                           | false           |
@@ -126,6 +130,8 @@ No Attributes.
 | optional        | No          | true, false                           | false           |
 | jump            | No          | Any String (id of a Field)            | n/a             |
 | img             | No          | Relative Path to Image File           | n/a             |
+| answerDesc      | No          | String containing the description of the choice used by TTS if audioFeedback is enabled or path to audio file (relative snd/ folder)  | n/a             |
+| questionDesc    | No          | Relative Path to Image File           | n/a             |
 | alt             | No          | Any String                            | n/a             |
 | backgroundColor | No          | Hex Colour String (e.g. #000000)      | “#FFFFFF”       |
 | cols            | No          | Any positive Integer                  | 1               |
