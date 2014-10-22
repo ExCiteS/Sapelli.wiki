@@ -130,9 +130,9 @@ No Attributes.
 | optional        | No          | true, false                           | false           |
 | jump            | No          | Any String (id of a Field)            | n/a             |
 | img             | No          | Relative Path to Image File           | n/a             |
-| answerDesc      | No          | String containing the description of the choice used by TTS if audioFeedback is enabled<br /><br /> 
+| answerDesc      | No          | String containing the description of the choice used by TTS if audioFeedback is enabled
 or path to audio file (relative snd/ folder)                            | n/a             |
-| questionDesc    | No          | String containing the description of the question imposed by the choice used by TTS if audioFeedback is enabled<br /><br /> 
+| questionDesc    | No          | String containing the description of the question imposed by the choice used by TTS if audioFeedback is enabled
 or path to audio file (relative snd/ folder)                            | n/a             |
 | alt             | No          | Any String                            | n/a             |
 | backgroundColor | No          | Hex Colour String (e.g. #000000)      | “#FFFFFF”       |
