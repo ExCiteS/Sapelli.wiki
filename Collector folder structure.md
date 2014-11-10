@@ -5,7 +5,7 @@ _i.e. /mnt/sdcard/Android/data/uk.ac.ucl.excites.sapelli.collector/files_
 
 There we have:
 * Folder for (media) attachments, files produced during data collection (e.g. photos, audio, video), grouped per project:<br/>
-Attachments/<br/>
+Attachments/<br/><br/>
 * Folder in which stacktraces are placed:<br/>
 Crashes/<br/>
 * Folder for (live, i.e. non-dumped/backed-up) databases and auxiliary files (e.g. journal file):<br/>
