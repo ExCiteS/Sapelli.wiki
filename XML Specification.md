@@ -10,33 +10,35 @@ Download our [Example Project](https://www.ucl.ac.uk/excites/software/sapelli/Tr
 ### XML Reference (version 2)
 **Subject to change until final Sapelli v2.0 release**
 
+Listed below are the valid elements that can comprise a Sapelli project, with the intention that they be nested in the XML project file in the arrangement illustrated in the diagram on the right. Clicking any of the following  elements will present a more detailed description of that element and a list of valid attributes that the project designer may wish to set on that element.
 
-[&lt;SapelliCollectorProject&gt;](#SapelliCollectorProject)
 
-- [&lt;Configuration&gt;](#Configuration)
-  - [&lt;Logging&gt;](#Logging)
-  - [&lt;Transmission&gt;](#Transmission)
-    - [&lt;DropboxUpload&gt;](#DropboxUpload)
-    - [&lt;HTTPUpload&gt;](#HTTPUpload)
-    - [&lt;SMSUpload&gt;](#SMSUpload)
-    - [&lt;Encryption&gt;](#Encryption)
-- [&lt;Form&gt;](#Form)
-  - [_Fields_](#Fields)
-    - [&lt;Page&gt;](#Page)
-    - [&lt;Choice&gt;](#Choice)
-    - [&lt;Location&gt;](#Location)
-    - [&lt;Orientation&gt;](#Orientation)
-    - [_Media fields_](#Media)
-      - [&lt;Audio&gt;](#Audio)
-      - [&lt;Photo&gt;](#Photo)
-      - [&lt;Video&gt;](#Video)
-    - [&lt;Button&gt;](#Button)
-    - [&lt;Label&gt;](#Label)
-    - [&lt;Text&gt;](#Text)
-    - [&lt;Check&gt;](#Check)
-    - [&lt;List&gt;](#List)
-      - [&lt;Item&gt;](#Item)
-    - [&lt;Multilist&gt;](#Multilist)
+[&lt;SapelliCollectorProject&gt;](#SapelliCollectorProject) - container for any Sapelli project
+
+- [&lt;Configuration&gt;](#Configuration) - container for project preferences
+  - [&lt;Logging&gt;](#Logging) - logging-related preferences
+  - [&lt;Transmission&gt;](#Transmission) - transmission-related preferences
+    - [&lt;DropboxUpload&gt;](#DropboxUpload) - configure record upload through Dropbox
+    - [&lt;HTTPUpload&gt;](#HTTPUpload) - configure record upload through HTTP
+    - [&lt;SMSUpload&gt;](#SMSUpload) - configure record upload through SMS
+    - [&lt;Encryption&gt;](#Encryption) - settings for encrypting transmissions
+- [&lt;Form&gt;](#Form) - container for a single data collection form within a project 
+  - [_Fields_](#Fields) - abstract notion which allows a particular piece of data to be collected within a form
+    - [&lt;Page&gt;](#Page) - field which allows multiple sub-fields to be displayed together on a page
+    - [&lt;Choice&gt;](#Choice) field which allows the collection of a user's "choice" from a set of options
+    - [&lt;Location&gt;](#Location) - field which captures the device's location
+    - [&lt;Orientation&gt;](#Orientation) - field which captures the device's orientation
+    - [_Media fields_](#Media) - abstract notion of a field which can collect one or more media attachments
+      - [&lt;Audio&gt;](#Audio) - media field which captures audio recordings
+      - [&lt;Photo&gt;](#Photo) - media field which captures photos
+      - [&lt;Video&gt;](#Video) - media field which captures video recordings
+    - [&lt;Button&gt;](#Button) - field which represents a button the user can press /?
+    - [&lt;Label&gt;](#Label) - field which represents a non-interactive text label /?
+    - [&lt;Text&gt;](#Text) - field which allows a string of text to be captured
+    - [&lt;Check&gt;](#Check) - field which represents a 'true'/'false' check box the user can check
+    - [&lt;List&gt;](#List) - /?
+      - [&lt;Item&gt;](#Item) - /?
+    - [&lt;Multilist&gt;](#Multilist) - /?
 
 
 
@@ -163,6 +165,33 @@ All fields share the following basic attributes (although their functionality ma
 | <a name="showCancel"></a> showCancel      | No          | true, false                           | true            | Whether or not to present the 'cancel' button to the user on this field. __NOTE:__ Overrides mode-specific settings above |
 | <a name="showForward"></a> showForward     | No          | true, false                           | true            | Whether or not to present the 'forward' button to the user on this field. __NOTE:__ Overrides mode-specific settings above |
 
+<a name="Page"></a>
+### &lt;Page&gt;
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_enabled_](#enabled) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+/?
 
 <a name="Choice"></a>
 ### &lt;Choice&gt; 
@@ -438,20 +467,198 @@ Allows for the collection of one or more videos. /? use native app?
 <a name="Button"></a>
 ### &lt;Button&gt;
 
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_enabled_](#enabled) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+| column | | | | /?|
+
 <a name="Label"></a>
 ### &lt;Label&gt;
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_enabled_](#enabled) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+| scale | No |Any positive number |1.0| Factor by which to scale the text in the label from the default size specified by Android /?|
+| centered | No | true, false | false | Whether or not the text should be centred within the label|
 
 <a name="Text"></a>
 ### &lt;Text&gt;
 
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_enabled_](#enabled) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+| minLength |||||
+| maxLength |||||
+| multiLine |||||
+| defaultValue / initialValue /? |||||
+| content |||||
+| regex |||||
+| autoCaps |||||
+
 <a name="Check"></a>
 ### &lt;Check&gt;
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_enabled_](#enabled) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
 
 <a name="List"></a>
 ### &lt;List&gt;
 
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_enabled_](#enabled) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+
 <a name="Item"></a>
 ### &lt;Item&gt;
 
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_enabled_](#enabled) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+
 <a name="Multilist"></a>
 ### &lt;Multilist&gt;
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_enabled_](#enabled) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
