@@ -1,17 +1,14 @@
-Each project is a zip file – renamed to have a .sapelli extension – containing an XML file called PROJECT.xml which defines the structure of the project, as well as the pictorial icons (img folder) and sounds (snd folder) that are used in the user interface. 
+# XML Reference (version 2)
 
-Decision trees are built by nesting &lt;Choice&gt; nodes, where the outermost node represents the first decision that must be made. Users navigate the decision space by repeatedly selecting a child node until they reach a leaf node, which represents a final selected value. This hierarchic description makes the structure of the decision space immediately apparent by looking at the XML code. Sapelli also supports conventional 
-textual forms — containing widgets like checkboxes, text fields, etc. In order to avoid repetition, "jumps" to another branch of the same decision tree are supported. Capturing of photos, audio recordings and location (with GPS coordinates) can easily be enabled by adding the corresponding XML tag.
+#### NOTE: Subject to change until final Sapelli v2.0 release
 
-Download our [Example Project](https://www.ucl.ac.uk/excites/software/sapelli/Transport_Demo_v2.0.excites) and its [decision tree](https://github.com/ExCiteS/Sapelli/blob/master/Documentation/XML%20format/Examples/transport_XML.pdf?raw=true) documentation.
+Each Sapelli Collector project is a zip file – renamed to have a .sapelli extension – containing an XML file called PROJECT.xml which defines the structure of the project, as well as the pictorial icons (img folder) and sounds (snd folder) that are used in the user interface. 
+
+Listed below are the valid elements that can comprise a Sapelli project's XML file, with the intention that they be nested in the arrangement illustrated in the diagram on the right. Clicking any of the following  elements will present a more detailed description of that element and a list of valid attributes that the project designer may wish to set on that element.
+
+Specifications such as this one are often best understood by comparing them to a working example. Please download our [example project](https://www.ucl.ac.uk/excites/software/sapelli/Transport_Demo_v2.0.excites) and an explanation of its [decision tree](https://github.com/ExCiteS/Sapelli/blob/master/Documentation/XML%20format/Examples/transport_XML.pdf?raw=true) to better understand the context of the elements described in this document.
 
 <img src="https://raw.githubusercontent.com/ExCiteS/Sapelli/master/Documentation/XML%20format/XML%20diagram.png"  width="400px" align="right"/>
-
-### XML Reference (version 2)
-**Subject to change until final Sapelli v2.0 release**
-
-Listed below are the valid elements that can comprise a Sapelli project, with the intention that they be nested in the XML project file in the arrangement illustrated in the diagram on the right. Clicking any of the following  elements will present a more detailed description of that element and a list of valid attributes that the project designer may wish to set on that element.
-
 
 [&lt;SapelliCollectorProject&gt;](#SapelliCollectorProject) - container for any Sapelli project
 
@@ -32,18 +29,16 @@ Listed below are the valid elements that can comprise a Sapelli project, with th
       - [&lt;Audio&gt;](#Audio) - media field which captures audio recordings
       - [&lt;Photo&gt;](#Photo) - media field which captures photos
       - [&lt;Video&gt;](#Video) - media field which captures video recordings
-    - [&lt;Button&gt;](#Button) - field which represents a button the user can press /?
-    - [&lt;Label&gt;](#Label) - field which represents a non-interactive text label /?
+    - [&lt;Button&gt;](#Button) - field which represents a button the user can press
+    - [&lt;Label&gt;](#Label) - field which represents a non-interactive text label
     - [&lt;Text&gt;](#Text) - field which allows a string of text to be captured
     - [&lt;Check&gt;](#Check) - field which represents a 'true'/'false' check box the user can check
-    - [&lt;List&gt;](#List) - /?
-      - [&lt;Item&gt;](#Item) - /?
-    - [&lt;Multilist&gt;](#Multilist) - /?
-
+    - [&lt;List&gt;](#List) - field which represents a flat list of items
+      - [&lt;Item&gt;](#Item) - field which represents a single list item
+    - [&lt;Multilist&gt;](#Multilist) - field which represents a hierarchical list of items
 
 
 <br/><br/><br/>
-
 
 <a name="SapelliCollectorProject"></a>
 ### &lt;SapelliCollectorProject&gt;
@@ -53,8 +48,8 @@ The container for all of the project's content. Nothing should be written before
 | -----------|----------| -------------------------- |---------------|---------------------------------|
 | id         | Yes      | Unsigned Integers (24 bit) | n/a           | ID for recognising this project |
 | name       | Yes      | Any String                 | n/a           | Human-readable name of this project |
-| format     | No       | Unsigned Integers          | 2             | Sapelli application version for which this project was created /? |
-| variant    | No       | Any String                 | null          | /? |
+| format     | No       | Unsigned Integers          | 2             | Sapelli project format version that was used to create this project |
+| variant    | No       | Any String                 | null          | String used to denote that this particular project instance is a variant of another existing project ?? TODO |
 | version    | No       | Any String                 | 0             | Version number of this project |
 | startForm  | No       | Any String (id of a Form)  | (first form)  | The first form (of those specified in the project XML file) to be displayed to the user. If this attribute is not present then the first form will be displayed by default |
 
@@ -78,6 +73,7 @@ This element contains project preferences related to how completed records shoul
 
 <a name="DropboxUpload"></a>
 ### &lt;DropboxUpload&gt;
+
 | Attribute       | Required | Values      | Default Value |
 | ----------------|----------| ----------- |---------------|
 | enabled         | No       | true, false | false         |
@@ -86,6 +82,7 @@ This element contains project preferences related to how completed records shoul
 
 <a name="HTTPUpload"></a>
 ### &lt;HTTPUpload&gt;
+
 | Attribute       | Required | Values        | Default Value |
 | ----------------|----------| ------------- |---------------|
 | enabled         | No       | true, false   | false         |
@@ -95,6 +92,7 @@ This element contains project preferences related to how completed records shoul
 
 <a name="SMSUpload"></a>
 ### &lt;SMSUpload&gt;
+
 | Attribute       | Required | Values        | Default Value |
 | ----------------|----------| ------------- |---------------|
 | enabled         | No       | true, false   | false         |
@@ -103,6 +101,7 @@ This element contains project preferences related to how completed records shoul
 
 <a name="Encryption"></a>
 ### &lt;Encryption&gt;
+
 | Attribute       | Required | Values        | Default Value |
 | ----------------|----------| ------------- |---------------|
 | enabled         | No       | true, false   | false         |
@@ -110,19 +109,19 @@ This element contains project preferences related to how completed records shoul
 <a name="Form"></a>
 ### &lt;Form&gt;
 
-A Form element consists of one or more fields and allows data to be collected from users of the application. A project can have more than one Form - a project designer may choose to use multiple forms in a project so that data spanning multiple topics can be encapsulated.
+A Form element consists of one or more fields and allows data to be collected from users of the application. A project can have more than one Form - a project designer may choose to use multiple forms in a project to isolate groups of fields that collect data on different topics.
 
 | Attribute             | Required | Values                                | Default Value   | Explanation |
 | ----------------------|----------| ------------------------------------- |-----------------|-------------|
 | id                    | Yes      | Any unique String                     | n/a             | ID used to recognise and refer to this Form |
-| schema-version        | No       | Any Integer                           | 0               | Which version of this form's schema is currently being used to collect new data /? |
-| storeEndTime          | No       | true, false                           | false           | Whether or not to store the time at which the user exited this form /? |
+| schema-version        | No       | Any Integer                           | 0               | Which version of this form's schema is currently being used to collect new data |
+| storeEndTime          | No       | true, false                           | false           | Whether or not to store the time at which the user exited this form |
 | startField            | No       | Any String (id of a Field)            | (first field)   | Which of the form's fields should be presented to the user first (if no field is specified then the first field to be shown to the user is that which was defined first within this form) |
 | clickAnimation        | No       | true, false                           | true            | Whether or not to animate items that the user has clicked |
 | screenTransition      | No       | none, vertical, horizontal            | none            | Whether the next screen in this form should transition onto the display vertically or horizontally, or if no transition should be shown at all | 
 | audioFeedback         | No       | none, long_click, sequential          | none            | Whether or not audio feedback ('speaking' various aspects of the user interface out to the user)  should be enabled on this form and, if it should, whether an item should only be spoken when long-pressed ("long_click") or whether every choice should be spoken to the user in-sequence when they enter a choice field ("sequential") |
 | obfuscateMediaFiles   | No       | true, false                           | false           | Whether or not the names of media files captured by the user (e.g. photo, video, audio recordings) should be obfuscated to impede their detection |
-| next                  | No       | loopform, exitapp, prevform           | loopform        | What to do once the user completes this form: start this form again ("loopform"), exit the application ("exitapp") or return to the previous form ("prevform") /? |
+| next                  | No       | loopform, exitapp, prevform           | loopform        | What to do once the user completes this form: start this form again ("loopform"), exit the application ("exitapp") or return to the previous form ("prevform") |
 | saveSound             | No       | Relative path to sound file           | null            | A relative path to the sound file that should be played when the user saves their input for this form |
 | saveVibrate           | No       | true, false                           | true            | Whether or not to make the device vibrate when the user saves their input for this form |
 | forwardButtonImg      | No       | Relative Path to Forward Button Image | null            | A relative path to the image that should be used instead of the default "forward" button |
@@ -131,9 +130,9 @@ A Form element consists of one or more fields and allows data to be collected fr
 | cancelButtonDesc      | No       | any String                            | Cancel          | A brief description of the "cancel" button |
 | backButtonImg         | No       | Relative Path to Back Button Image    | null            | A relative path to the image that should be used instead of the default "back" button |
 | backButtonDesc        | No       | any String                            | Back            | A brief description of the "back" button |
-| buttonBackgroundColor | No       | Hex Colour String (e.g. #000000)      | #BABABA   (grey)| The colour of the background for the control buttons (back, forward, cancel) as a hexadecimal RRGGBB string
-| shortcutImage         | No       | Relative Path to Shortcut Button Image| null            | A relative path to the image file that should be used as a shortcut to this form /?
-| singlePage            | No       | true, false                           | false           | /? |
+| buttonBackgroundColor | No       | Hex Colour String (e.g. #000000)      | #BABABA   (grey)| The colour of the background for the control buttons (back, forward, cancel) as a hexadecimal #RRGGBB string
+| shortcutImage         | No       | Relative Path to Shortcut Button Image| null            | A relative path to the image file that should be used as a shortcut to this form TODO
+| singlePage            | No       | true, false                           | false           | Whether or not all of the fields included in this form should be displayed on a single page TODO |
 
 <a name="Fields"></a>
 ### _Fields_
@@ -145,16 +144,15 @@ All fields share the following basic attributes (although their functionality ma
 | Attribue        | Required    | Values                                 | Default Value | Explanation        |
 |-----------------|-------------|----------------------------------------|---------------|--------------------|
 | <a name="id"></a> id              | Yes if root | Any string                            | n/a             | A unique identifier for a particular field |
-| <a name="caption"></a> caption         | No          | Any string                            | n/a /?         | A textual description of what this field represents (to display alongside the field where necessary) |
+| <a name="caption"></a> caption         | No          | Any string                            | n/a         | A textual description of what this field represents (to display alongside the field where necessary) |
 | <a name="optional"></a> optional        | No          | true, false                           | false           | Whether or not the user can skip this field without entering information |
 | <a name="jump"></a> jump            | No          | Any String (id of a Field)            | n/a             | The ID of the field to jump to once the user has finished with this field |
-| <a name="audioDescription"></a> audioDescription  /? | No | Either a string to synthesise to speech or a relative path to an audio file in the snd/ folder | n/a /? | Audio description item that corresponds to this field. When it is played will depend on the form's __audioFeedback__ setting |
-| <a name="enabled"></a> enabled | No | true, false | true | Whether or not this field is enabled /? |
+| <a name="audioDescription"></a> audioDescription | No | Either a string to synthesise to speech or a relative path to an audio file in the snd/ folder | Fallback on field's __caption__ attribute if audio feedback is enabled and no description item is present | Audio description item that corresponds to this field. When the audio will actually be played depends on the form's __audioFeedback__ setting |
 | <a name="skipOnBack"></a> skipOnBack | No | true, false | false | Whether or not this field should be skipped when the user goes backwards through fields they have already encountered |
 | <a name="showOnCreate"></a> showOnCreate | No | true, false | true | Whether or not to show this field when the user is in 'create' mode (they are creating a new record, rather than editing an existing one) |
 | <a name="showOnEdit"></a> showOnEdit | No | true, false | true | Whether or not to show this field when the user is in 'edit' mode (they are editing an existing record) |
 | <a name="editable"></a> editable | No | true, false | true | Whether or not the value originally set for this field can later be changed when the user is in 'edit' mode |
-| <a name="noColumn"></a> noColumn | No | true, false | false | /? |
+| <a name="noColumn"></a> noColumn | No | true, false | false | Setting this attribute to _true_ specifies that no record should be made of the value corresponding to this field when the project is used |
 | <a name="showBackOnCreate"></a> showBackOnCreate | No | true, false | true | Whether or not to show the 'back' button when the user is on this field and in 'create' mode |
 | <a name="showBackOnEdit"></a> showBackOnEdit | No | true, false | true | Whether or not to show the 'back' button when the user is on this field and in 'edit' mode |
 | <a name="showCancelOnCreate"></a> showCancelOnCreate | No | true, false | true | Whether or not to show the 'cancel' button when the user is on this field and in 'create' mode |
@@ -168,6 +166,12 @@ All fields share the following basic attributes (although their functionality ma
 <a name="Page"></a>
 ### &lt;Page&gt;
 
+A Page consolidates multiple separate fields on a single screen. Rather than presenting whole-screen fields one-at-a-time to the user, a page houses a vertical list of fields so that the user can better understand the context of a particular field and (depending on the design of the form) may be less constrained in the order in which they complete the fields.
+
+Some fields may have a different appearance when nested on a page as opposed to being a top-level field within a form. For example, choice fields are represented on a page as a small image displaying the user's currently-selected choice (or a question mark if a choice is yet to be selected) and when clicked, expand to match the familiar full-page interface that would have been displayed immediately had the choice been a top-level field instead. 
+
+Note that a Page is the only field type which cannot itself exist within another Page. All of a Page's attributes are inherited from the abstract notion of a field -- there are none specific to the Page itself.
+
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
@@ -175,7 +179,6 @@ All fields share the following basic attributes (although their functionality ma
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -190,8 +193,8 @@ All fields share the following basic attributes (although their functionality ma
 | [_showForward_](#showForward) |||||
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
-| [_showForward_](#showForward) |||||
-/?
+| [_showForward_](#showForward) |||| &nbsp;|
+
 
 <a name="Choice"></a>
 ### &lt;Choice&gt; 
@@ -231,7 +234,6 @@ Decision trees are built by nesting choice fields, in the traditional XML way.
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -251,7 +253,7 @@ Decision trees are built by nesting choice fields, in the traditional XML way.
 | img             | No          | Relative Path to Image File           | n/a             | The image to display for this choice when it is presented to the user as one possible answer to a question  |
 | answerDesc      | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a        | The audio description item to play when presenting this choice to the user as an answer (i.e. when it is one of the possible options the user may select) |
 | questionDesc    | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a             | The audio description item to play when presenting this choice to the user as a question (i.e. when it becomes the root of some subtree of the choice tree) | 
-| backgroundColor | No          | Hex Colour String (e.g. #000000)      | “#FFFFFF”       | Background colour for the UI element that represents this choice when presented as an answer, expressed as a hexadecimal #RRGGBB string.
+| backgroundColor | No          | Hex Colour String (e.g. #000000)      | “#FFFFFF”       | Background colour for the UI element that represents this choice when presented as an answer, expressed as a hexadecimal #RRGGBB string |
 | cols            | No          | Any positive Integer                  | 1               | The number of columns with which to display children (answers) of this choice when it is presented as a question |
 | rows            | No          | Any positive Integer                  | 2               | The number of rows with which to display children (answers) of this choice when it is presented as a question |
 | crossed         | No          | true, false                           | false           | Whether or not a cross should be positioned on top of the UI element for this choice when it is presented as an answer |
@@ -270,7 +272,6 @@ A Location field allows the project designer to store various components of the 
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -293,7 +294,7 @@ A Location field allows the project designer to store various components of the 
 | timeout | No | Any positive Integer (seconds) | 300s (5min) | Amount of time to wait before using the best known location regardless of whether or not it is sufficient in terms of accuracy, recency and provider |
 | maxAge | No | Any positive Integer (seconds) | 600s (10min) | The maximum age that location data can be before it is deemed too old to record |
 | maxAccuracyRadius | No | Any positive Float (meters) | 75.0m | The maximum accuracy that location data can be before it is deemed to inaccurate to record, expressed as a float that represents the maximum accuracy radius in metres |
-| doublePrecision | No | true, false | false | Whether or not to use double-precision when reporting location coordinates /? |
+| doublePrecision | No | true, false | false | Whether to use double precision (64 bits) or single precision (32 bits) when storing latitude, longitude and altitude values |
 | storeAltitude | No | true, false | true | Whether or not the user's altitude should be stored for this field (if the survey device supports it) |
 | storeBearing | No | true, false | false | Whether or not the user's bearing should be stored for this field (if the survey device supports it) |
 | storeSpeed | No | true, false | false | Whether or not the user's speed should be stored for this field (if the survey device supports it)
@@ -320,7 +321,6 @@ Consult the [Android Developer documentation](http://bit.ly/1v8hDiW) for more in
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -356,7 +356,8 @@ Any field that permits the capture of media in the way described above will also
 | <a name="max"></a> max | No | Any integer | 255 | The maximum number of media captures (e.g. separate photos, video or audio recordings) that can be attached to this field. If max is set to 1, then the multi-item review interface is disabled and the user can only ever visit the single-item review interface to review their capture.
 | <a name="review"></a> review | No | true, false | true | Whether or not to allow the user to review the media capture (e.g. photo) they have just made. If set to false, the user will be taken straight to the next field when they make a capture |
 | <a name="discardImg"></a> discardImg | No | A relative path to an image file | n/a | Path to a custom image to use on the "discard media" button (default is a trash can icon) |
-
+| <a name="disableField"></a>~~disableField~~ (__deprecated__) | No | A field ID | n/a | Field to disable when the maximum number of media attachments has been reached |
+| <a name="useNativeApp"></a>~~useNativeApp~~ (__deprecated__) | No | true, false | false | Whether to use the device's native application to capture media (_true_) or to use the Sapelli interface as described above (_false_). Note: this functionality has been removed for version 2.0 but may be re-added at a later date |
 
 <a name="Audio"></a>
 ### &lt;Audio&gt;
@@ -370,7 +371,6 @@ Allows for the collection of one or more audio recordings.
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -389,15 +389,15 @@ Allows for the collection of one or more audio recordings.
 | [_max_](#max) |||||
 | [_review_](#review) |||||
 | [_discardImg_](#discardImg) |||||
-| useNativeApp | No | true, false | false | /? not used? |
-| disableField | No | Relative Path to Image File | n/a | /?
+| [_~~disableField~~_](#disableField) |||||
+| [_~~useNativeApp~~_](#useNativeApp) |||||
 | startRecImg | No | Relative Path to Image File | n/a | Path to a file containing the custom image to be used for the "start recording" button |
-| stopRecImg | No | Relative Path to Image File) | n/a | Path to a file containing the custom image to be used for the "stop recording" button |
+| stopRecImg | No | Relative Path to Image File | n/a | Path to a file containing the custom image to be used for the "stop recording" button |
 
 <a name="Photo"></a>
 ### &lt;Photo&gt;
 
-Allows for the collection of one or more photos. /? use native app?
+Allows for the collection of one or more photos.
 
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
@@ -406,7 +406,6 @@ Allows for the collection of one or more photos. /? use native app?
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -425,6 +424,8 @@ Allows for the collection of one or more photos. /? use native app?
 | [_max_](#max) |||||
 | [_review_](#review) |||||
 | [_discardImg_](#discardImg) |||||
+| [_~~disableField~~_](#disableField) |||||
+| [_~~useNativeApp~~_](#useNativeApp) |||||
 | useFrontCamera  | No       | true, false | false | Whether or not to use the device's front-facing camera (if it exists) |
 | captureImg      | No       | Relative Path to Image File  | n/a | Path to a file containing the custom image to be used for the "take photo" button |
 | flash           | No       | on, always, true, auto, off, never, false | auto | Which setting to use for the camera's flash (if it exists -- note that most phones do not have flashes on their front-facing cameras) |
@@ -432,7 +433,7 @@ Allows for the collection of one or more photos. /? use native app?
 <a name="Video"></a>
 ### &lt;Video&gt;
 
-Allows for the collection of one or more videos. /? use native app?
+Allows for the collection of one or more videos.
 
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
@@ -441,7 +442,6 @@ Allows for the collection of one or more videos. /? use native app?
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -460,21 +460,24 @@ Allows for the collection of one or more videos. /? use native app?
 | [_max_](#max) |||||
 | [_review_](#review) |||||
 | [_discardImg_](#discardImg) |||||
+| [_~~disableField~~_](#disableField) |||||
+| [_~~useNativeApp~~_](#useNativeApp) |||||
 | useFrontCamera  | No       | true, false | false | Whether or not to use the device's front-facing camera (if it exists) |
 | startRecImg | No | Relative Path to Image File | n/a | Path to a file containing the custom image to be used for the "start recording" button |
-| stopRecImg | No | Relative Path to Image File) | n/a | Path to a file containing the custom image to be used for the "stop recording" button |
+| stopRecImg | No | Relative Path to Image File | n/a | Path to a file containing the custom image to be used for the "stop recording" button |
 
 <a name="Button"></a>
 ### &lt;Button&gt;
 
+A conventional button that can be pressed by the user, either to denote some form of true/false answer to a question or to capture the timestamp for a specific point in time. Button fields are usually displayed on a Page.
+
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) | Yes ||| The field caption is used as the button's text label |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -490,19 +493,20 @@ Allows for the collection of one or more videos. /? use native app?
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
-| column | | | | /?|
+| column | No | none, boolean, datetime | none | The type of data to store, associated with this button. If "none", no data is stored regardless of user interaction. If "boolean", then "true" will be stored if the button was pressed and "false" will be stored if the button was displayed to the user but they chose not to press it. If "datetime", then pressing the button will store the timestamp for the point in time when the button was pressed. Note that if the column type is set to "datetime" and the field is not marked as optional then the user will not be able to complete the form until they press the button |
 
 <a name="Label"></a>
 ### &lt;Label&gt;
 
+A non-interactive field that displays a string of text to the user.
+
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) | Yes ||| The field caption is used to populate the text label |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -518,20 +522,21 @@ Allows for the collection of one or more videos. /? use native app?
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
-| scale | No |Any positive number |1.0| Factor by which to scale the text in the label from the default size specified by Android /?|
+| scale | No |Any positive number |1.0| Factor by which to scale the text in the label from the default size specified by Android |
 | centered | No | true, false | false | Whether or not the text should be centred within the label|
 
 <a name="Text"></a>
 ### &lt;Text&gt;
 
+A text box into which the user can type a string.
+
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) | Yes ||| The field caption is used to populate the text box before the user has interacted with it |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -547,25 +552,26 @@ Allows for the collection of one or more videos. /? use native app?
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
-| minLength |||||
-| maxLength |||||
-| multiLine |||||
-| defaultValue / initialValue /? |||||
-| content |||||
-| regex |||||
-| autoCaps |||||
+| minLength | No | Any unsigned integer greater than or equal to 0 | 0 (if this field is optional), 1 (if this field is not optional) | The minimum number of characters that should be deemed an acceptable submission for this field |
+| maxLength | No | Any unsigned positive integer | 128 | The maximum number of characters that should be deemed an acceptable submission for this field |
+| multiLine | No | true, false | false | Whether or not the user's submission for this field may span multiple lines |
+| defaultValue, initialValue TODO | No | Any string | Null if field is optional, empty string otherwise  | The default value to submit for this field if the user does not provide a response |
+| content | No | text, password, email, phonenumber, unsignedint, signedint, unsignedlong, signedlong, unsignedfloat, signedfloat, unsigneddouble, signeddouble | text | The content type that this field expects (this may alter how the user interacts with the field - for example, selecting a numerical content type may present a numerical keyboard rather than the usual alphanumeric) |
+| regex | No | A Java-syntax regular expression as a string | n/a | A regular expression against which to match the user's submission. If this attribute is provided, only submissions which match the regular expression will be accepted |
+| autoCaps | No | none, all, words, sentences | none | The mode for auto-capitalising user submissions for this field: none (no auto-capitalisation), all (capitalise all characters), words (only capitalise letters at the start of words), sentences (only capitalise letters at the start of sentences) Note these are only applied if content = "text" |
 
 <a name="Check"></a>
 ### &lt;Check&gt;
 
+A checkable (tickable) box which represents some true/false answer.
+
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) | Yes ||| The field caption is used as the check box's text label |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -581,18 +587,22 @@ Allows for the collection of one or more videos. /? use native app?
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
+| defaultValue, initialValue TODO | No | true, false | false | Whether or not to check this check box before the user has interacted with it |
+
 
 <a name="List"></a>
 ### &lt;List&gt;
 
+A field that allows the user to select an [Item](#Item) from a flat (non-hierarchical) list of options.
+
+
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) | Yes ||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -608,10 +618,58 @@ Allows for the collection of one or more videos. /? use native app?
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
+| preSelectDefault | No | true, false | true | Whether or not to automatically select the default item before the user has interacted with the list |
+
+<a name="Multilist"></a>
+### &lt;Multilist&gt;
+A field that allows the user to select an [Item](#Item) from a hierarchical list of options. An example of a hierarchical list is as follows:
+
+"What would you like to buy?"
+
+* Books
+  * Fiction books
+    * Crime books
+  * Non-fiction books
+* CDs
+  * Music CDs
+    * Jazz CDs
+    * Blues CDs
+    * Rock CDs
+  * Spoken word CDs
+* DVDs
+  
+<br> 
+Creating a hierarchical list is achieved by nesting Multilist fields in a fashion similar to [Choices](#Choice), with [Items](#Item) representing the "leaves" or actual 'choosable' objects.
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) | Yes ||| The field caption is used to display a sub-list as an item in an outer list |
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_noColumn_](#noColumn) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+| preSelectDefault | No | true, false | true | Whether or not to automatically select the default item before the user has interacted with the list |
 
 <a name="Item"></a>
 ### &lt;Item&gt;
 
+A single list item.
+
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
@@ -619,7 +677,6 @@ Allows for the collection of one or more videos. /? use native app?
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -635,30 +692,5 @@ Allows for the collection of one or more videos. /? use native app?
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
-
-<a name="Multilist"></a>
-### &lt;Multilist&gt;
-
-| Attribute | Required | Values | Default value | Explanation |
-| --- | --- | --- | --- | --- |
-| [_id_](#id) |||||
-| [_caption_](#caption) |||||
-| [_optional_](#optional) |||||
-| [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
-| [_enabled_](#enabled) |||||
-| [_skipOnBack_](#skipOnBack) |||||
-| [_showOnCreate_](#showOnCreate) |||||
-| [_showOnEdit_](#showOnEdit) |||||
-| [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
-| [_showBackOnCreate_](#showBackOnCreate) |||||
-| [_showBackOnEdit_](#showBackOnEdit) |||||
-| [_showCancelOnCreate_](#showCancelOnCreate) |||||
-| [_showCancelOnEdit_](#showCancelOnEdit) |||||
-| [_showForwardOnCreate_](#showForwardOnCreate) |||||
-| [_showForwardOnEdit_](#showForwardOnEdit) |||||
-| [_showForward_](#showForward) |||||
-| [_showBack_](#showBack) |||||
-| [_showCancel_](#showCancel) |||||
-| [_showForward_](#showForward) |||||
+| value | Yes | Any string | n/a | The value that this item represents (the data that should be stored when the user chooses this item from the list) |
+| default | No | true, false | false | Whether or not this item is the default item in its containing list. If multiple items are marked as the default then the first such item will be used as the default. If none are set then the first item in the list will be used as the default |
