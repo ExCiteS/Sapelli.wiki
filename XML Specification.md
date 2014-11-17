@@ -117,13 +117,13 @@ A Form element consists of one or more fields and allows data to be collected fr
 | schema-version        | No       | Any Integer                           | 0               | Which version of this form's schema is currently being used to collect new data |
 | storeEndTime          | No       | true, false                           | false           | Whether or not to store the time at which the user exited this form |
 | startField            | No       | Any String (id of a Field)            | (first field)   | Which of the form's fields should be presented to the user first (if no field is specified then the first field to be shown to the user is that which was defined first within this form) |
-| clickAnimation        | No       | true, false                           | true            | Whether or not to animate items that the user has clicked |
+| clickAnimation _(formerly_ animation_)_       | No       | true, false                           | true            | Whether or not to animate items that the user has clicked |
 | screenTransition      | No       | none, vertical, horizontal            | none            | Whether the next screen in this form should transition onto the display vertically or horizontally, or if no transition should be shown at all | 
 | audioFeedback         | No       | none, long_click, sequential          | none            | Whether or not audio feedback ('speaking' various aspects of the user interface out to the user)  should be enabled on this form and, if it should, whether an item should only be spoken when long-pressed ("long_click") or whether every choice should be spoken to the user in-sequence when they enter a choice field ("sequential") |
 | obfuscateMediaFiles   | No       | true, false                           | false           | Whether or not the names of media files captured by the user (e.g. photo, video, audio recordings) should be obfuscated to impede their detection |
-| next                  | No       | loopform, exitapp, prevform           | loopform        | What to do once the user completes this form: start this form again ("loopform"), exit the application ("exitapp") or return to the previous form ("prevform") |
-| saveSound             | No       | Relative path to sound file           | null            | A relative path to the sound file that should be played when the user saves their input for this form |
-| saveVibrate           | No       | true, false                           | true            | Whether or not to make the device vibrate when the user saves their input for this form |
+| next _(formerly_ end_)_ | No       | loopform, exitapp, prevform           | loopform        | What to do once the user completes this form: start this form again ("loopform"), exit the application ("exitapp") or return to the previous form ("prevform") |
+| saveSound _(formerly_ endSound_)_            | No       | Relative path to sound file           | null            | A relative path to the sound file that should be played when the user saves their input for this form |
+| saveVibrate _(formerly_ endVibrate_)_          | No       | true, false                           | true            | Whether or not to make the device vibrate when the user saves their input for this form |
 | forwardButtonImg      | No       | Relative Path to Forward Button Image | null            | A relative path to the image that should be used instead of the default "forward" button |
 | forwardButtonDesc     | No       | any String                            | Forward         | A brief description of the "forward" button |
 | cancelButtonImg       | No       | Relative Path to Cancel Button Image  | null            | A relative path to the image that should be used instead of the default "cancel" button |
@@ -144,7 +144,7 @@ All fields share the following basic attributes (although their functionality ma
 | Attribue        | Required    | Values                                 | Default Value | Explanation        |
 |-----------------|-------------|----------------------------------------|---------------|--------------------|
 | <a name="id"></a> id              | Yes if root | Any string                            | n/a             | A unique identifier for a particular field |
-| <a name="caption"></a> caption         | No          | Any string                            | n/a         | A textual description of what this field represents (to display alongside the field where necessary) |
+| <a name="caption"></a> caption _(aliases:_ label, labels, captions -- _plurals_ _for_ _use_ _in_ [_MultiLists_](MultiList)_)_        | No          | Any string                            | n/a         | A textual description of what this field represents (to display alongside the field where necessary) |
 | <a name="optional"></a> optional        | No          | true, false                           | false           | Whether or not the user can skip this field without entering information |
 | <a name="jump"></a> jump            | No          | Any String (id of a Field)            | n/a             | The ID of the field to jump to once the user has finished with this field |
 | <a name="audioDescription"></a> audioDescription | No | Either a string to synthesise to speech or a relative path to an audio file in the snd/ folder | Fallback on field's __caption__ attribute if audio feedback is enabled and no description item is present | Audio description item that corresponds to this field. When the audio will actually be played depends on the form's __audioFeedback__ setting |
@@ -599,7 +599,7 @@ A field that allows the user to select an [Item](#Item) from a flat (non-hierarc
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) | Yes ||||
+| [_caption_](#caption) | Yes ||| The title of the list |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
@@ -624,27 +624,33 @@ A field that allows the user to select an [Item](#Item) from a flat (non-hierarc
 ### &lt;Multilist&gt;
 A field that allows the user to select an [Item](#Item) from a hierarchical list of options. An example of a hierarchical list is as follows:
 
-"What would you like to buy?"
+"Where do you live?"
 
-* Books
-  * Fiction books
-    * Crime books
-  * Non-fiction books
-* CDs
-  * Music CDs
-    * Jazz CDs
-    * Blues CDs
-    * Rock CDs
-  * Spoken word CDs
-* DVDs
+
+* Europe
+  * UK
+    * London
+    * Cardiff
+    * Edinburgh
+    * ...
+  * France
+    * Paris
+    * Calais
+    * Lyon
+    * ...
+  * ...
+* Africa
+* ...
   
 <br> 
-Creating a hierarchical list is achieved by nesting Multilist fields in a fashion similar to [Choices](#Choice), with [Items](#Item) representing the "leaves" or actual 'choosable' objects.
+Creating a hierarchical list is achieved by nesting [Item](#Item) fields within a containing MultiList, in a fashion similar to [Choices](#Choice). The nesting of items would have a similar appearance to the example shown above, however each sub-list would be presented to the user separately, as if they were answering a series of questions that increase in specificity. The options provided to the user at each step will depend on those defined in the nesting for the options they have already selected.
+
+Titles for the sub-lists are specified by providing the containing MultiList with multiple captions. In the above example the _caption_ attribute for the MultiList could be set to something like "Continent:;Country:;Town:".
 
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) | Yes ||| The field caption is used to display a sub-list as an item in an outer list |
+| [_caption_](#caption) | Yes | A list of caption strings, one for each level of the list hierarchy, separated by a semi-colon (;) | n/a | The titles for each sub-list, increasing in specificity from left to right |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_audioDescription_](#audioDescription) |||||
@@ -693,4 +699,4 @@ A single list item.
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
 | value | Yes | Any string | n/a | The value that this item represents (the data that should be stored when the user chooses this item from the list) |
-| default | No | true, false | false | Whether or not this item is the default item in its containing list. If multiple items are marked as the default then the first such item will be used as the default. If none are set then the first item in the list will be used as the default |
+| default | No | true, false | false | Whether or not this item is the default item in its containing list. If multiple items are marked as the default then the first such item will be used as the default |
