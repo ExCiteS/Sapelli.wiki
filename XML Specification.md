@@ -52,7 +52,7 @@ The container for all of the project's content. Nothing should be written before
 | variant    | No       | Any String                 | null          | String used to denote that this particular project instance is a variant of another existing project ?? TODO |
 | version    | No       | Any String                 | 0             | Version number of this project |
 | startForm  | No       | Any String (id of a Form)  | (first form)  | The first form (of those specified in the project XML file) to be displayed to the user. If this attribute is not present then the first form will be displayed by default |
-
+| defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying the project to the user (e.g. for text-to-speech synthesis). A warning will be produced if the project includes a feature that queries this attribute but the attribute was not specified. Note that languages can also be defined on a per-form basis. Languages are represented by a BCP-47 string whose validity can be checked [here](http://schneegans.de/lv/) |
 
 <a name="Configuration"></a>
 ### &lt;Configuration&gt;
@@ -133,6 +133,7 @@ A Form element consists of one or more fields and allows data to be collected fr
 | buttonBackgroundColor | No       | Hex Colour String (e.g. #000000)      | #BABABA   (grey)| The colour of the background for the control buttons (back, forward, cancel) as a hexadecimal #RRGGBB string
 | shortcutImage         | No       | Relative Path to Shortcut Button Image| null            | A relative path to the image file that should be used as a shortcut to this form TODO
 | singlePage            | No       | true, false                           | false           | Whether or not all of the fields included in this form should be displayed on a single page TODO |
+| defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying this particular form to the user (e.g. for text-to-speech synthesis). Setting this attribute will override the global project language. Languages are represented by a BCP-47 string whose validity can be checked [here](http://schneegans.de/lv/) |
 
 <a name="Fields"></a>
 ### _Fields_
@@ -144,7 +145,7 @@ All fields share the following basic attributes (although their functionality ma
 | Attribue        | Required    | Values                                 | Default Value | Explanation        |
 |-----------------|-------------|----------------------------------------|---------------|--------------------|
 | <a name="id"></a> id              | Yes if root | Any string                            | n/a             | A unique identifier for a particular field |
-| <a name="caption"></a> caption _(aliases:_ label, labels, captions -- _plurals_ _for_ _use_ _in_ [_MultiLists_](MultiList)_)_        | No          | Any string                            | n/a         | A textual description of what this field represents (to display alongside the field where necessary) |
+| <a name="caption"></a> caption (_aliases_: label, labels, captions -- _plurals_ _for_ _use_ _in_ [_MultiLists_](MultiList))        | No          | Any string                            | n/a         | A textual description of what this field represents (to display alongside the field where necessary) |
 | <a name="optional"></a> optional        | No          | true, false                           | false           | Whether or not the user can skip this field without entering information |
 | <a name="jump"></a> jump            | No          | Any String (id of a Field)            | n/a             | The ID of the field to jump to once the user has finished with this field |
 | <a name="audioDescription"></a> audioDescription | No | Either a string to synthesise to speech or a relative path to an audio file in the snd/ folder | Fallback on field's __caption__ attribute if audio feedback is enabled and no description item is present | Audio description item that corresponds to this field. When the audio will actually be played depends on the form's __audioFeedback__ setting |
@@ -288,8 +289,8 @@ A Location field allows the project designer to store various components of the 
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
 | type | No | any, GPS, network | GPS | Specifies which source of location data should be recorded at this field
-| startWithForm | No | true, false | true | If true, the app will start listening for location data as soon as the containing form is entered. Any new location is compared with the previous best and is stored as the new best location if it is deemed better than the previous |
-| waitAtField | No | true, false | false | If true, the application will force the user to wait until a sufficiently accurate and recent __new__ location (as specified by the __maxAccuracyRadius__ and __maxAge__ attributes respectively) is received using the provider specified in the  __type__ attribute. Once such a location is received the user can proceed to the next field. If false, the current best known location will be used if it is sufficiently recent and accurate and is from the specified provider |
+| startWith | No | form, page, field | form | When to start 'listening' for location data -- as soon as the user enters the form ('form'), as soon as the user enters the page containing this field ('page' -- only valid if the location field is actually on a page), or not until the user reaches this particular field ('field') |
+| waitAtField | No | true, false | false | If true, the application will force the user to wait until a sufficiently accurate and recent  (as specified by the __maxAccuracyRadius__ and __maxAge__ attributes respectively) __new__ location is received using the provider specified in the  __type__ attribute. The user must wait at this field until an acceptable location is found in the time since they entered this field, regardless of the setting on the 'startWith' attribure Once such a location is received the user can proceed to the next field. If false, the current best known location will be used if it is sufficiently recent and accurate and is from the specified provider, even if it was recorded before the user entered this location field |
 | useBestKnownLocationOnTimeout | No | true, false | true | Whether or not to accept a sub-optimal location (in terms of accuracy, recency and provider) if no satisfactory location is detected after listening for __timeout__ seconds |
 | timeout | No | Any positive Integer (seconds) | 300s (5min) | Amount of time to wait before using the best known location regardless of whether or not it is sufficient in terms of accuracy, recency and provider |
 | maxAge | No | Any positive Integer (seconds) | 600s (10min) | The maximum age that location data can be before it is deemed too old to record |
