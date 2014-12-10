@@ -96,7 +96,7 @@ This element contains project preferences related to how completed records shoul
 | Attribute       | Required | Values        | Default Value |
 | ----------------|----------| ------------- |---------------|
 | enabled         | No       | true, false   | false         |
-| relay           | Yes      | Any valid pnone number | n/a  |
+| relay           | Yes      | Any valid phone number | n/a  |
 | allowRoaming    | No       | true, false   | false         |
 
 <a name="Encryption"></a>
@@ -116,7 +116,7 @@ A Form element consists of one or more __fields__ and allows users to collect da
 | id                    | Yes      | Any unique String                     | n/a             | ID used to recognise and refer to this Form. |
 | schema-version        | No       | Any Integer                           | 0               | Which version of this form's schema is currently being used to collect new data. |
 | storeEndTime          | No       | true, false                           | false           | Whether or not to store the time at which the user saved and exited this form. |
-| startField            | No       | Any String (id of an existing Field)            | (first field)   | Which of the form's fields should be presented to the user first. If no field is specified then the first definied field in the form will be shown to the user. |
+| startField            | No       | Any String (id of an existing Field)            | (first field)   | Which of the form's fields should be presented to the user first. If no field is specified then the first defined field in the form will be shown to the user. |
 | clickAnimation <br/>_(formerly_ animation_)_       | No       | true, false                           | true            | Whether or not to animate the widget that the user has clicked for providing visual feedback. |
 | screenTransition      | No       | none, vertical, horizontal            | none            | Whether the next screen in this form should transition onto the display vertically or horizontally, or if no transition should be shown at all. | 
 | <a name="audioFeedback"></a>audioFeedback         | No       | none, long_click, sequential          | none            | Whether or not audio feedback ('speaking' various aspects of the user interface out to the user)  should be enabled on this form and, if it should, whether an item should only be spoken when long-pressed ("long_click") or whether every choice should be spoken to the user in-sequence when they enter a choice field ("sequential"). |
@@ -142,7 +142,7 @@ A field is an abstract notion of some item in a form which can be used to collec
 
 All fields share the following basic attributes (although their functionality may be altered in some special cases):
 
-| Attribue        | Required    | Values                                 | Default Value | Explanation        |
+| Attribute        | Required    | Values                                 | Default Value | Explanation        |
 |-----------------|-------------|----------------------------------------|---------------|--------------------|
 | <a name="id"></a> id              | Yes if the field is a root | Any string                            | n/a             | A unique identifier for a particular field. |
 | <a name="caption"></a> caption (_aliases_: label, labels, captions -- _plurals_ _for_ _use_ _in_ [_MultiLists_](MultiList))        | No          | Any string                            | n/a         | A textual description of what this field represents (to display alongside the field where necessary). |
@@ -216,7 +216,7 @@ Choices presented to the user at the first level of this decision tree could be:
 
 While each of these choice items will have its own visual representation (so that the user can select it), none of the possible choices is an answer to the original question (as none of these choices is a valid species). Instead, selecting one of the above choices will present a new set of choices to the user. When this happens, a choice that was once presented as an answer (e.g. "mammal") now becomes the new (sub-)question that they have to answer - "what type of mammal?".
 
-This process will repeat with the user "traversing the decision tree" until they get to a stage where they are able to select a choice that has no new choices leading out of it - this is a 'leaf' in the decision tree. In this example, a leaf of the tree could have the value "lion", as a lion is a species of animal and thus answers the original question. The value "lion" would be recorded for the user's answer to the outermost choice field (that asked the main question in the first place) but none of the intermediate answers ("mammal" etc) would be preserved.
+This process will repeat with the user "traversing the decision tree" until they get to a stage where they are able to select a choice that has no new choices leading out of it - this is a 'leaf' in the decision tree. In this example, a leaf of the tree could have the value "lion", as a lion is a species of animal and thus answers the original question. The value "lion" would be recorded for the user's answer to the outermost choice field (that asked the main question in the first place) but none of the intermediate answers ("mammal" etc.) would be preserved.
 
 Thus a Choice field can be utilised in three different ways:
 
@@ -290,7 +290,7 @@ A Location field allows the project designer to store various components of the 
 | [_showForward_](#showForward) |||||
 | type | No | any, GPS, network | GPS | Specifies which source of location data should be recorded at this field
 | startWith | No | form, page, field | form | When to start 'listening' for location data -- as soon as the user enters the form ('form'), as soon as the user enters the page containing this field ('page' -- only valid if the location field is actually on a page), or not until the user reaches this particular field ('field'). |
-| waitAtField | No | true, false | false | If true, the application will force the user to wait until a sufficiently accurate and recent  (as specified by the __maxAccuracyRadius__ and __maxAge__ attributes respectively) __new__ location is received using the provider specified in the  __type__ attribute. The user must wait at this field until an acceptable location is found in the time since they entered this field, regardless of the setting on the 'startWith' attribure. Once such a location is received the user can proceed to the next field. If false, the current best known location will be used if it is sufficiently recent and accurate and is from the specified provider, even if it was recorded before the user entered this location field. |
+| waitAtField | No | true, false | false | If true, the application will force the user to wait until a sufficiently accurate and recent  (as specified by the __maxAccuracyRadius__ and __maxAge__ attributes respectively) __new__ location is received using the provider specified in the  __type__ attribute. The user must wait at this field until an acceptable location is found in the time since they entered this field, regardless of the setting on the 'startWith' attribute. Once such a location is received the user can proceed to the next field. If false, the current best known location will be used if it is sufficiently recent and accurate and is from the specified provider, even if it was recorded before the user entered this location field. |
 | useBestKnownLocationOnTimeout | No | true, false | true | Whether or not to accept a sub-optimal location (in terms of accuracy, recency and provider) if no satisfactory location is detected after listening for __timeout__ seconds. |
 | timeout | No | Any positive Integer (seconds) | 300s (5min) | Amount of time to wait before using the best known location regardless of whether or not it is sufficient in terms of accuracy, recency and provider. |
 | maxAge | No | Any positive Integer (seconds) | 600s (10min) | The maximum age that location data can be before it is deemed too old to record. |
