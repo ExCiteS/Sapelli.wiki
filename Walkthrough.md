@@ -4,9 +4,9 @@
 The structure of a Sapelli project is best explained using an example. This section will explore the "Transport Demo" example project which can be downloaded [here](https://www.ucl.ac.uk/excites/software/sapelli/Transport_Demo_v2.2.sap). If you are unable to download the project, its XML file is reproduced in full at [the end of this section](#transport).
 
 ## General structure
-Sapelli projects are simply ZIP files renamed to have a ".sap" extension and consist of the project description (as an XML file) bundled with any other resoruces that are required for data collection. In order to ensure compatibility with the Collector app, the top-level contents of this ZIP must be as follows:
+Sapelli projects are simply ZIP files renamed to have a ".sapelli" or ".sap" extension and consist of the project description (as an XML file) bundled with any other resources that are required for data collection. In order to ensure compatibility with the Collector app, the top-level contents of this ZIP must be as follows:
 
-* PROJECT.xml -- the XML file that holds the configuration for record transmission
+* PROJECT.xml -- the XML file that holds the configuration of the project along with the transmission settings
 * /snd (optional) -- a folder containing sound files to be used within the project
 * /img (optional) -- a folder containing image files to be used within the project
 
@@ -14,7 +14,7 @@ The Transport Demo omits the "/snd" folder as no custom sounds are played during
 
 Within the "/img" and "/snd" folders, files should be given short but descriptive filenames so that they can easily be referred to in the XML file. Sapelli does not support a hierarchical structuring of resources within these folders - they must all be stored at the top-level of their corresponding folder in order to be included in the project.
 
-Note that Sapelli supports the inclusion of both conventional raster graphics and ".svg"/".svgz" vector graphics in the "/img" folder. In most cases vector graphics are preferable as they generally have a lower file size but the image can be scaled to an arbitrarily large size without any detriment to quality.
+Note that Sapelli supports the inclusion of both conventional raster graphics and ".svg"/".svgz" vector graphics in the "/img" folder. In most cases vector graphics are preferable as they generally have a lower file size while the image can be scaled to an arbitrarily large size without any detriment to quality.
 
 ## The PROJECT.xml file
 
@@ -40,7 +40,7 @@ By contrast, an container element has a tag of the form
 ```
 Here the container element is terminated by the `</ContainerElement>` tag that appears after the list of child elements (which may themselves have children, and so on).
 
-Both standalone and container elements can have a list of attributes within their starting tag. Attributes are always presented in the form `attributeName="attributeValue"` and their order within the tag does not matter. For example,
+Both standalone and container elements can have a list of __attributes__ within their starting tag. Attributes are always presented in the form `attributeName="attributeValue"` and their order within the tag does not matter. For example,
 ```
 <StandAloneElement id="14" />
 ```
@@ -56,7 +56,7 @@ The PROJECT.xml file has only one outer element: the `SapelliCollectorProject` e
 </SapelliCollectorProject>
 ```
 
-This element declares various aspects of the project as a whole, such as its name, ID and version. From the line above we can see that our project has the name "TransportDemo", the ID 1234, a default language of "en-GB" (or British English) and the version number 2.2.
+This element declares various aspects of the project as a whole, such as its name, ID and version. From the line above we can see that our project is named "TransportDemo", has an ID of 1234, a default language of "en-GB" (or British English) and the version number 2.2.
 
 The `SapelliCollectorProject` element of our file has two child elements: [`Configuration`](#configuration) and [`Form`](#form).
 
@@ -106,14 +106,14 @@ A more complex type of field is the `Choice`, which represents a decision tree -
 The hierarchical nature of a decision tree corresponds well to the hierarchical structure of an XML file and thus we build a single "choice field" out of multiple nested `Choice` elements. Only one data point is collected for a single tree, with the "leaves" of the tree representing possible values that the user can select.
 
 The nested `Choice` elements in our example project corresponds to the following decision tree:
-TODO add decision tree diag
+
+TODO add decision tree diagram
 
 <a name="transport"></a>
 ### Transport Demo: PROJECT.xml
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Icons by VisualPharm (visualpharm.com) & Transport for London -->
 <SapelliCollectorProject id="1234" defaultLanguage="en-GB" name="Transport Demo" version="2.2">
   <Configuration>
     <Logging enabled="true" />
