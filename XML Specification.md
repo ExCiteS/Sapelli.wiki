@@ -36,6 +36,7 @@ Specifications such as this one are often best understood by comparing them to a
     - [&lt;List&gt;](#List) - field which represents a flat list of items
       - [&lt;Item&gt;](#Item) - field which represents a single list item
     - [&lt;Multilist&gt;](#Multilist) - field which represents a hierarchical list of items
+  - [_Advanced form components_](#Advanced) - other components of a form that do not directly correspond to data fields
 
 
 <br/><br/><br/>
@@ -153,7 +154,6 @@ All fields share the following basic attributes (although their functionality ma
 | <a name="showOnCreate"></a> showOnCreate | No | true, false | true | Whether or not to show this field when the user is in 'create' mode (they are creating a new record, rather than editing an existing one) |
 | <a name="showOnEdit"></a> showOnEdit | No | true, false | true | Whether or not to show this field when the user is in 'edit' mode (they are editing an existing record) |
 | <a name="editable"></a> editable | No | true, false | true | Whether or not the value originally set for this field can later be changed when the user is in 'edit' mode |
-| <a name="noColumn"></a> noColumn | No | true, false | false | Setting this attribute to _true_ specifies that no record should be made of the value corresponding to this field when the project is used |
 | <a name="showBackOnCreate"></a> showBackOnCreate | No | true, false | true | Whether or not to show the 'back' button when the user is on this field and in 'create' mode |
 | <a name="showBackOnEdit"></a> showBackOnEdit | No | true, false | true | Whether or not to show the 'back' button when the user is on this field and in 'edit' mode |
 | <a name="showCancelOnCreate"></a> showCancelOnCreate | No | true, false | true | Whether or not to show the 'cancel' button when the user is on this field and in 'create' mode |
@@ -184,7 +184,6 @@ Note that a Page is the only field type which cannot itself exist within another
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -252,6 +251,7 @@ Decision trees are built by nesting choice fields, in the traditional XML way.
 | [_showForward_](#showForward) |||||
 | value           | No          | Any string                            | id             | The value that this choice represents when the user selects it as an answer (i.e. the data to record for this field, if this choice was a leaf of the choice tree)           |
 | img             | No          | Relative Path to Image File           | n/a             | The image to display for this choice when it is presented to the user as one possible answer to a question  |
+| noColumn | No | true, false | false | Setting this attribute to _true_ specifies that no record should be made of the value corresponding to this field when the project is used |
 | answerDesc      | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a        | The audio description item to play when presenting this choice to the user as an answer (i.e. when it is one of the possible options the user may select) |
 | questionDesc    | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a             | The audio description item to play when presenting this choice to the user as a question (i.e. when it becomes the root of some subtree of the choice tree) | 
 | backgroundColor | No          | Hex Colour String (e.g. #000000)      | “#FFFFFF”       | Background colour for the UI element that represents this choice when presented as an answer, expressed as a hexadecimal #RRGGBB string |
@@ -277,7 +277,6 @@ A Location field allows the project designer to store various components of the 
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -326,7 +325,6 @@ Consult the [Android Developer documentation](http://bit.ly/1v8hDiW) for more in
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -376,7 +374,6 @@ Allows for the collection of one or more audio recordings.
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -411,7 +408,6 @@ Allows for the collection of one or more photos.
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -447,7 +443,6 @@ Allows for the collection of one or more videos.
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -483,7 +478,6 @@ A conventional button that can be pressed by the user, either to denote some for
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -512,7 +506,6 @@ A non-interactive field that displays a string of text to the user.
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -542,7 +535,6 @@ A text box into which the user can type a string.
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -577,7 +569,6 @@ A checkable (tickable) box which represents some true/false answer.
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -608,7 +599,6 @@ A field that allows the user to select an [Item](#Item) from a flat (non-hierarc
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -659,7 +649,6 @@ Titles for the sub-lists are specified by providing the containing MultiList wit
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -688,7 +677,6 @@ A single list item.
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -699,5 +687,52 @@ A single list item.
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
-| value | Yes | Any string | n/a | The value that this item represents (the data that should be stored when the user chooses this item from the list) |
+| value | Yes | Any string | n/a | The value to be displayed on this list item |
 | default | No | true, false | false | Whether or not this item is the default item in its containing list. If multiple items are marked as the default then the first such item will be used as the default |
+
+<a name="Advanced"></a>
+### _Advanced form components_
+
+Sapelli also includes some 'special' elements which, although contained in a form, do not correspond to a data field in the traditional sense of the elements listed above. These special form components could for example be used to represent relationships between separate forms. Often these elements are best understood by bearing in mind that the project's XML file defines not only the series of interfaces that will be viewed by the user but also the schema of the database into which their submissions will be saved.
+
+Note that these elements will still inherit attributes from the abstract notion of a Field.
+
+<a name="BelongsTo"></a>
+### &lt;BelongsTo&gt;
+
+The BelongsTo element is used to declare a one-to-many relationship between an instance of this form and an instance of the "owning" form.
+
+Imagine that we are collecting data about school pupils and their pets. We might design one form to collect data about the pupil, and then a separate form to be used for each pet that they own. In this design, however, we would need some way to express that each submission for the "pet" form _belongs to_ a particular submission for the "pupil" form. Apart from columns representing the data we are collecting for each pet (such as name, age etc), a database table holding entries for pets would also need a column holding a value for a [_foreign key_](http://en.wikipedia.org/wiki/Foreign_key) that maps from each entry in the "pets" table to a particular entry in the "pupils" table.
+
+To express this kind of relationship within Sapelli, the BelongsTo element is included within a form description, with attributes used in order to declare which form this one "belongs to" as well as how the "owning" form should be presented to the user.
+
+Note that BelongsTo can also be used to express one-to-one relationships between form instances by setting the _hold_ attribute to false (see below).
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+| form | Yes | The ID of a different form | n/a | The ID of the form to which this one "belongs" (e.g. the "pet" form belongs to the "pupil" form) |
+| hold | No | true, false | false | Whether or not an instance of the "owning" form (e.g. "pupil") should be remembered. If "true", any submissions of the "owned" form (e.g. "pet") will be associated with the same instance of the owning form until the user explicitly requests that a new instance of the owning form be created (a one-to-many relationship). If "false" the user will be prompted to create a new instance of the "owning" form each time they start a new instance of the "owned" form (a one-to-one relationship) |
+
+<a name="LinksTo"></a>
+### &lt;LinksTo&gt;
+
+The LinksTo element is used to create a navigational jump from one form into another, without any relationship between the two forms being represented in their schemas. 
