@@ -704,6 +704,11 @@ Imagine that we are collecting data about school pupils and their pets. We might
 
 To express this kind of relationship within Sapelli, the BelongsTo element is included within a form description, with attributes used in order to declare which form this one "belongs to" as well as how the "owning" form should be presented to the user.
 
+As with other types of field, it is possible to jump to a BelongsTo simply by setting the _jump_ attribute of the source field to the ID of the destination BelongsTo element. However to express the desire to __edit__ a foreign form after jumping to a BelongTo element, it is necessary to include an _argument_ as a child element within the __source__ field:
+```
+<Argument param="edit" value="true"/>
+```
+
 Note that BelongsTo can also be used to express one-to-one relationships between form instances by setting the _hold_ attribute to false (see below).
 
 | Attribute | Required | Values | Default value | Explanation |
@@ -730,7 +735,74 @@ Note that BelongsTo can also be used to express one-to-one relationships between
 | form | Yes | The ID of a different form | n/a | The ID of the form to which this one "belongs" (e.g. the "pet" form belongs to the "pupil" form). |
 | hold | No | true, false | false | Whether or not an instance of the "owning" form (e.g. "pupil") should be remembered. If "true", any submissions of the "owned" form (e.g. "pet") will be associated with the same instance of the owning form until the user explicitly requests that a new instance of the owning form be created (a one-to-many relationship). If "false" the user will be prompted to create a new instance of the "owning" form each time they start a new instance of the "owned" form (a one-to-one relationship). |
 
+<a name="Constraint"></a>
+### &lt;Constraint&gt;
+
+Constraint elements are not fields and can only be used as child elements of a relationship field such as [BelongsTo](#BelongsTo). They are used to impose constraints on the set of form instances that can be included on the "foreign" side of that relationship, in a fashion similar to the constraints used when constructing a query on a relational database.
+
+A Constraint is constructed by specifying the column that will be considered for constraint, and then the property with which to constrain values in this column. Continuing the example described above, when declaring that an instance of the "pet" form belongs to an instance of the "pupil" form we might want to only consider pupils who have confirmed that they do indeed own a pet. This would be achieved by adding a Constraint to our BelongsTo over some "hasPet" column such that the value in this column must equal "true".
+
+Each Constraint can only act on a single columnm, however if multiple Constraints are imposed on a single relationship field then they will be combined with the "AND" operator.
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| column | Yes | The ID of a field in the "foreign" form | n/a | The ID of the field whose value we will use to constrain the set of instances of the "foreign" form in the relationship. |
+| __One of __ {smaller, smallerEqual, equal, notEqual, greaterEqual, greater} | Yes | The value to use in this condition | n/a | The value against which every value in the specified column should be compared, using the specified comparision operator.
+
 <a name="LinksTo"></a>
 ### &lt;LinksTo&gt;
 
-The LinksTo element is used to create a navigational jump from one form into another, without any relationship between the two forms being represented in their schemas. 
+The LinksTo element is used to create a navigational jump from one form into another, without any relationship between the two forms being represented in their schemas (unlike BelongsTo).
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_audioDescription_](#audioDescription) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+| form | Yes | The ID of a different form | n/a |The ID of the form to link to. |
+
+<a name="Trigger"></a>
+### &lt;Trigger&gt;
+
+A Trigger is used to jump to a particular field in the form when the user presses a particular hardware key on the collection device. It can also be used to enact a jump after a specified timeout. Once declared, a Trigger will apply to the entire form unless contained in a Page, in which case it only applies to that Page.
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||| The ID of the field to jump to when this trigger is activated. |
+| [_audioDescription_](#audioDescription) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+| key, keys TODO | No | A list of keys in {BACK, SEARCH, HOME, VOLUME_DOWN, VOLUME_UP, VOLUME_MUTE}, separated by &#124;, or "ANY" | n/a | The key(s) that will activate this trigger when pressed |
+| fixedTimer | No | Any positive integer | No timeout | The duration (in seconds) to wait before enacting the specified jump. |
+
