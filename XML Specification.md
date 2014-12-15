@@ -2,7 +2,7 @@
 
 #### NOTE: Subject to change until final Sapelli v2.0 release
 
-Each Sapelli Collector project is a zip file – renamed to have a _.sapelli_ or _.sap_ extension – containing an XML file called PROJECT.xml which defines the structure of the project, as well as the pictorial icons (img folder) and sounds (snd folder) that are used in the user interface.
+Each Sapelli Collector project is a zip file â€“ renamed to have a _.sapelli_ or _.sap_ extension â€“ containing an XML file called PROJECT.xml which defines the structure of the project, as well as the pictorial icons (img folder) and sounds (snd folder) that are used in the user interface.
 
 Listed below are the valid elements that can comprise a Sapelli project's XML file, with the intention that they be nested in the arrangement illustrated in the diagram on the right. Clicking any of the following  elements will present a more detailed description of that element and a list of valid attributes that the project designer may wish to set on that element.
 
@@ -237,7 +237,6 @@ Decision trees are built by nesting choice fields, in the traditional XML way.
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
 | [_editable_](#editable) |||||
-| [_noColumn_](#noColumn) |||||
 | [_showBackOnCreate_](#showBackOnCreate) |||||
 | [_showBackOnEdit_](#showBackOnEdit) |||||
 | [_showCancelOnCreate_](#showCancelOnCreate) |||||
@@ -252,15 +251,14 @@ Decision trees are built by nesting choice fields, in the traditional XML way.
 | img             | No          | Relative Path to Image File           | n/a             | The image to display for this choice when it is presented to the user as one possible answer to a question.  |
 | <a name="captionHeight"></a>captionHeight   | No          | Any decimal between 0 and 1 (inclusive)           | 0.25; or 0 when caption is given using the [_alt_](#alt) alias; or inherited from parent choice            | Determines what proportion of the UI element that represents the choice as an answer should be taken up by the caption text, as opposed to the corresponding image. For example, setting captionHeight to 0.4 would give 60% of the choice's height to its image and the remaining 40% to the textual caption. |
 | matchTextSize      | No          | true, false      | true; or inherited from parent choice | Whether or not the font size of text displayed on choices (as captions or instead of an image) should be coordinated across choice siblings (i.e. per "screen"). |
-| backgroundColor | No          | Hex Colour String (e.g. #000000)      | “#FFFFFF”       | Background colour for the UI element that represents this choice when presented as an answer, expressed as a hexadecimal #RRGGBB string. |
+| backgroundColor | No          | Hex Colour String (e.g. #000000)      | #FFFFFF       | Background colour for the UI element that represents this choice when presented as an answer, expressed as a hexadecimal #RRGGBB string. |
 | crossed         | No          | true, false                           | false           | Whether or not a cross should be positioned on top of the UI element for this choice when it is presented as an answer. |
-| crossColor      | No          | Hex Colour String (e.g. #000000)      | "#A5FF0000" (Red with 65% alpha)| The colour of the cross that could be positioned on top of the choice, expressed as a hexadecimal #AARRGGBB string (supports an opacity value). |
-| noColumn | No | true, false | false | Setting this attribute to _true_ specifies that no record should be made of the value corresponding to this field when the project is used. |
+| crossColor      | No          | Hex Colour String (e.g. #000000)      | #A5FF0000 (Red with 65% alpha)| The colour of the cross that could be positioned on top of the choice, expressed as a hexadecimal #AARRGGBB string (supports an opacity value). |
+| noColumn | No | true, false | false | Setting this attribute to _true_ on the _root_ of a choice tree (it is ignored on children) specifies that the choice tree will no produce any data (i.e. the field will not be backed by a database column). such choice trees without a column are useful as a means to direct control flow in a form or project. |
 | answerDescription (_alias_: answerDesc)      | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a        | The audio description item to play when presenting this choice to the user as an answer (i.e. when it is one of the possible options the user may select). |
 | questionDescription (_aliases_: questionDesc, [_description_](#description), [_desc_](#description))    | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a             | The audio description item to play when presenting this choice to the user as a question (i.e. when it becomes the root of some subtree of the choice tree). |
 | cols            | No          | Any positive Integer                  | 1               | The number of columns with which to display children (answers) of this choice when it is presented as a question. |
 | rows            | No          | Any positive Integer                  | 2               | The number of rows with which to display children (answers) of this choice when it is presented as a question. |
-
 
 <a name="Location"></a>
 ### &lt;Location&gt;
@@ -308,9 +306,9 @@ A Location field allows the project designer to store various components of the 
 
 An Orientation field allows for the recording of the device's location at a precise point in time - including its azimuth, pitch and roll.
 
-* Azimuth is the rotation around the Z axis, varying from 0° to 360°. 0° means the top of the device is pointing to magnetic North.
-* Pitch is the rotation around the X axis, varying from -90° to 90°. 90° mean the device is pointed to the ground, -90° means it is pointed to the sky.
-* Roll: Rotation around the Y axis, varying from -180° to 180°. 0° means the device is lying on its back (screen facing upwards), (-)180° means it is lying on its "face" (screen facing downwards).
+* Azimuth is the rotation around the Z axis, varying from 0Â° to 360Â°. 0Â° means the top of the device is pointing to magnetic North.
+* Pitch is the rotation around the X axis, varying from -90Â° to 90Â°. 90Â° mean the device is pointed to the ground, -90Â° means it is pointed to the sky.
+* Roll: Rotation around the Y axis, varying from -180Â° to 180Â°. 0Â° means the device is lying on its back (screen facing upwards), (-)180Â° means it is lying on its "face" (screen facing downwards).
 
 Consult the [Android Developer documentation](http://bit.ly/1v8hDiW) for more information on orientation sensing.
 <br>
