@@ -2,7 +2,7 @@
 
 #### NOTE: Subject to change until final Sapelli v2.0 release
 
-Each Sapelli Collector project is a zip file ‚Äì renamed to have a _.sapelli_ or _.sap_ extension ‚Äì containing an XML file called PROJECT.xml which defines the structure of the project, as well as the pictorial icons (img folder) and sounds (snd folder) that are used in the user interface.
+Each Sapelli Collector project is a zip file ñ renamed to have a _.sapelli_ or _.sap_ extension ñ containing an XML file called PROJECT.xml which defines the structure of the project, as well as the pictorial icons (img folder) and sounds (snd folder) that are used in the user interface.
 
 Listed below are the valid elements that can comprise a Sapelli project's XML file, with the intention that they be nested in the arrangement illustrated in the diagram on the right. Clicking any of the following  elements will present a more detailed description of that element and a list of valid attributes that the project designer may wish to set on that element.
 
@@ -50,7 +50,7 @@ The container for all of the project's content. Nothing should be written before
 | id         | Yes      | Unsigned Integers (24 bit) | n/a           | ID for recognising this project. |
 | name       | Yes      | Any String                 | n/a           | Human-readable name of this project. |
 | format     | No       | Unsigned Integers          | 2             | The Sapelli XML version that was used to create this project. |
-| variant    | No       | Any String                 | null          | String used to denote that this particular project instance is a variant of another existing project ?? TODO |
+| variant    | No       | Any String                 | n/a          | String used to further differenciate projects (beyond name and version). |
 | version    | No       | Any String                 | 0             | Version number of this project. |
 | startForm  | No       | Any String (id of an existing Form)  | (first form)  | The first form (of those specified in the project XML file) to be displayed to the user. If this attribute is not present then the first form will be displayed by default. |
 | defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying the project to the user (e.g. for text-to-speech synthesis). A warning will be produced if the project includes a feature that queries this attribute but the attribute was not specified. Note that languages can also be defined on a per-form basis. Languages are represented by a BCP-47 string whose validity can be checked [here](http://schneegans.de/lv/). |
@@ -115,7 +115,7 @@ A Form element consists of one or more __fields__ and allows users to collect da
 | Attribute             | Required | Values                                | Default Value   | Explanation |
 | ----------------------|----------| ------------------------------------- |-----------------|-------------|
 | id                    | Yes      | Any unique String                     | n/a             | ID used to recognise and refer to this Form. |
-| schema-version        | No       | Any Integer                           | 0               | Which version of this form's schema is currently being used to collect new data. |
+| ~~schema-version~~ (__deprecated__)        | No (unless on v1.x projects)       | Any Integer                           | n/a               | Only required on 1.x project. Specifies the version of this form's schema. |
 | storeEndTime          | No       | true, false                           | false           | Whether or not to store the time at which the user saved and exited this form. |
 | startField            | No       | Any String (id of an existing Field)            | (first field)   | Which of the form's fields should be presented to the user first. If no field is specified then the first defined field in the form will be shown to the user. |
 | clickAnimation <br/>_(formerly_ animation_)_       | No       | true, false                           | true            | Whether or not to animate the widget that the user has clicked for providing visual feedback. |
@@ -146,10 +146,10 @@ All fields share the following basic attributes (although their functionality ma
 | Attribute        | Required    | Values                                 | Default Value | Explanation        |
 |-----------------|-------------|----------------------------------------|---------------|--------------------|
 | <a name="id"></a> id              | Yes if the field is a root | Any string                            | n/a             | A unique identifier for a particular field. |
-| <a name="caption"></a> caption (_aliases_: label, labels, captions -- _plurals_ _for_ _use_ _in_ [_MultiLists_](MultiList))        | No          | Any string                            | n/a         | A textual description of what this field represents (to display alongside the field where necessary). |
+| <a name="caption"></a> caption (_alias_: label)        | No          | Any string                            | n/a         | A textual description of what this field represents (to display alongside the field where necessary). |
 | <a name="optional"></a> optional        | No          | true, false                           | false           | Whether or not the user can skip this field without entering information. |
 | <a name="jump"></a> jump            | No          | Any String (id of an existing Field)            | n/a             | The ID of the field to jump to once the user has finished with this field. |
-| <a name="audioDescription"></a> audioDescription | No | Either a string to synthesise to speech or a relative path to an audio file in the snd/ folder | Fallback on field's __caption__ attribute if audio feedback is enabled and no description item is present | Audio description item that corresponds to this field. When the audio will actually be played depends on the form's [audioFeedback](#audioFeedback) setting. |
+| <a name="description"></a> description  (_alias_: desc) | No | Either a string to synthesise to speech or a relative path to an audio file in the snd/ folder | n/a | A description that corresponds to this field, either a a String that will be synthesised to speech, or as a prerecorded audio file. When/if the audio will actually be played depends on the form's [audioFeedback](#audioFeedback) setting. |
 | <a name="skipOnBack"></a> skipOnBack | No | true, false | false | Whether or not this field should be skipped when the user goes backwards through fields they have already encountered. This behaviour could be useful in fields such as the [Location](#Location) or the [Orientation](#Orientation). |
 | <a name="showOnCreate"></a> showOnCreate | No | true, false | true | Whether or not to show this field when the user is in 'create' mode (they are creating a new record, rather than editing an existing one). |
 | <a name="showOnEdit"></a> showOnEdit | No | true, false | true | Whether or not to show this field when the user is in 'edit' mode (they are editing an existing record). |
@@ -176,10 +176,10 @@ Note that a Page is the only field type which cannot itself exist within another
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -229,11 +229,10 @@ Decision trees are built by nesting choice fields, in the traditional XML way.
 
 | Attribute       | Required    | Values                                | Default Value   | Explanation |
 | ----------------|-------------| ------------------------------------- |-----------------|-------------|
-| [_id_](#Fields) |             |                                       |                 |             |
-| [_caption_](#Fields) |        |                                       |                 | If a caption is present for a non-root Choice field, it will be displayed beneath the choice's image whenever the choice is to be presented as an answer. For root choices, the caption will only ever be displayed above the choice field if it is on a page. To control how the caption is displayed on non-root items see the [_captionHeight_](#captionHeight) attribute. |
+| [_id_](#id) |             |                                       |                 |             |
+| [_caption_](#caption) (_aliases_: [_label_](#caption), <a name="alt"></a>alt) |        |                                       |                 | If a caption is present for a non-root Choice field, it will be displayed beneath the choice's image whenever the choice is to be presented as an answer. For root choices, the caption will only ever be displayed above the choice field if it is on a page. To control how the caption is displayed on non-root items see the [_captionHeight_](#captionHeight) attribute. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -249,17 +248,19 @@ Decision trees are built by nesting choice fields, in the traditional XML way.
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
-| value           | No          | Any string                            | id             | The value that this choice represents when the user selects it as an answer (i.e. the data to record for this field, if this choice was a leaf of the choice tree).           |
+| value           | No          | Any string                            | n/a             | The value that this choice represents when the user selects it as an answer (i.e. the data to record for this field, if this choice was a leaf of the choice tree).           |
 | img             | No          | Relative Path to Image File           | n/a             | The image to display for this choice when it is presented to the user as one possible answer to a question.  |
-| noColumn | No | true, false | false | Setting this attribute to _true_ specifies that no record should be made of the value corresponding to this field when the project is used. |
-| answerDesc      | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a        | The audio description item to play when presenting this choice to the user as an answer (i.e. when it is one of the possible options the user may select). |
-| questionDesc    | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a             | The audio description item to play when presenting this choice to the user as a question (i.e. when it becomes the root of some subtree of the choice tree). |
-| backgroundColor | No          | Hex Colour String (e.g. #000000)      | ‚Äú#FFFFFF‚Äù       | Background colour for the UI element that represents this choice when presented as an answer, expressed as a hexadecimal #RRGGBB string. |
-| cols            | No          | Any positive Integer                  | 1               | The number of columns with which to display children (answers) of this choice when it is presented as a question. |
-| rows            | No          | Any positive Integer                  | 2               | The number of rows with which to display children (answers) of this choice when it is presented as a question. |
+| <a name="captionHeight"></a>captionHeight   | No          | Any decimal between 0 and 1 (inclusive)           | 0.25; or 0 when caption is given using the [_alt_](#alt) alias; or inherited from parent choice            | Determines what proportion of the UI element that represents the choice as an answer should be taken up by the caption text, as opposed to the corresponding image. For example, setting captionHeight to 0.4 would give 60% of the choice's height to its image and the remaining 40% to the textual caption. |
+| matchTextSize      | No          | true, false      | true; or inherited from parent choice | Whether or not the font size of text displayed on choices (as captions or instead of an image) should be coordinated across choice siblings (i.e. per "screen"). |
+| backgroundColor | No          | Hex Colour String (e.g. #000000)      | ì#FFFFFFî       | Background colour for the UI element that represents this choice when presented as an answer, expressed as a hexadecimal #RRGGBB string. |
 | crossed         | No          | true, false                           | false           | Whether or not a cross should be positioned on top of the UI element for this choice when it is presented as an answer. |
 | crossColor      | No          | Hex Colour String (e.g. #000000)      | "#A5FF0000" (Red with 65% alpha)| The colour of the cross that could be positioned on top of the choice, expressed as a hexadecimal #AARRGGBB string (supports an opacity value). |
-| <a name="captionHeight"></a>captionHeight   | No          | Any decimal between 0 and 1           | 0.3             | Determines what proportion of the UI element that represents the choice as an answer should be taken up by the caption text, as opposed to the corresponding image. For example, setting captionHeight to 0.4 would give 60% of the choice's height to its image and the remaining 40% to the textual caption. |
+| noColumn | No | true, false | false | Setting this attribute to _true_ specifies that no record should be made of the value corresponding to this field when the project is used. |
+| answerDescription (_alias_: answerDesc)      | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a        | The audio description item to play when presenting this choice to the user as an answer (i.e. when it is one of the possible options the user may select). |
+| questionDescription (_aliases_: questionDesc, [_description_](#description), [_desc_](#description))    | No          | Either a String (to synthesise to speech) or a relative path to an audio file in the snd/ folder | n/a             | The audio description item to play when presenting this choice to the user as a question (i.e. when it becomes the root of some subtree of the choice tree). |
+| cols            | No          | Any positive Integer                  | 1               | The number of columns with which to display children (answers) of this choice when it is presented as a question. |
+| rows            | No          | Any positive Integer                  | 2               | The number of rows with which to display children (answers) of this choice when it is presented as a question. |
+
 
 <a name="Location"></a>
 ### &lt;Location&gt;
@@ -269,10 +270,10 @@ A Location field allows the project designer to store various components of the 
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -307,9 +308,9 @@ A Location field allows the project designer to store various components of the 
 
 An Orientation field allows for the recording of the device's location at a precise point in time - including its azimuth, pitch and roll.
 
-* Azimuth is the rotation around the Z axis, varying from 0¬∞ to 360¬∞. 0¬∞ means the top of the device is pointing to magnetic North.
-* Pitch is the rotation around the X axis, varying from -90¬∞ to 90¬∞. 90¬∞ mean the device is pointed to the ground, -90¬∞ means it is pointed to the sky.
-* Roll: Rotation around the Y axis, varying from -180¬∞ to 180¬∞. 0¬∞ means the device is lying on its back (screen facing upwards), (-)180¬∞ means it is lying on its "face" (screen facing downwards).
+* Azimuth is the rotation around the Z axis, varying from 0∞ to 360∞. 0∞ means the top of the device is pointing to magnetic North.
+* Pitch is the rotation around the X axis, varying from -90∞ to 90∞. 90∞ mean the device is pointed to the ground, -90∞ means it is pointed to the sky.
+* Roll: Rotation around the Y axis, varying from -180∞ to 180∞. 0∞ means the device is lying on its back (screen facing upwards), (-)180∞ means it is lying on its "face" (screen facing downwards).
 
 Consult the [Android Developer documentation](http://bit.ly/1v8hDiW) for more information on orientation sensing.
 <br>
@@ -317,10 +318,10 @@ Consult the [Android Developer documentation](http://bit.ly/1v8hDiW) for more in
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -366,10 +367,10 @@ Allows for the collection of one or more audio recordings.
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -400,10 +401,10 @@ Allows for the collection of one or more photos.
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -435,10 +436,10 @@ Allows for the collection of one or more videos.
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -470,10 +471,10 @@ A conventional button that can be pressed by the user, either to denote some for
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) | Yes ||| The field caption is used as the button's text label. |
+| [_caption_](#caption) (_alias_: [_label_](#caption)) | Yes ||| The field caption is used as the button's text label. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -498,10 +499,10 @@ A non-interactive field that displays a string of text to the user.
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) | Yes ||| The field caption is used to populate the text label. |
+| [_caption_](#caption) (_alias_: [_label_](#caption)) | Yes ||| The field caption is used to populate the text label. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -527,10 +528,10 @@ A text box into which the user can type a string.
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) | Yes ||| The field caption is used to populate the text box before the user has interacted with it. |
+| [_caption_](#caption) (_alias_: [_label_](#caption)) | Yes ||| The field caption is used to populate the text box before the user has interacted with it. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -561,10 +562,10 @@ A checkable (tickable) box which represents some true/false answer.
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) | Yes ||| The field caption is used as the check box's text label. |
+| [_caption_](#caption) (_alias_: [_label_](#caption)) | Yes ||| The field caption is used as the check box's text label. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -590,10 +591,10 @@ A field that allows the user to select an [Item](#Item) from a flat (non-hierarc
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) | Yes ||| The title of the list. |
+| [_caption_](#caption) (_alias_: [_label_](#caption)) | Yes ||| The title of the list. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -639,10 +640,10 @@ Titles for the sub-lists are specified by providing the containing MultiList wit
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) | Yes | A list of caption strings, one for each level of the list hierarchy, separated by a semi-colon (;) | n/a | The titles for each sub-list, increasing in specificity from left to right. |
+| captions (_aliases_: labels, [_caption_](#caption), [_label_](#caption)) | Yes | A list of caption strings, one for each level of the list hierarchy, separated by a semi-colon (;) | n/a | The titles for each sub-list, increasing in specificity from left to right. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -666,25 +667,6 @@ A single list item.
 
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
-| [_id_](#id) |||||
-| [_caption_](#caption) |||||
-| [_optional_](#optional) |||||
-| [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
-| [_skipOnBack_](#skipOnBack) |||||
-| [_showOnCreate_](#showOnCreate) |||||
-| [_showOnEdit_](#showOnEdit) |||||
-| [_editable_](#editable) |||||
-| [_showBackOnCreate_](#showBackOnCreate) |||||
-| [_showBackOnEdit_](#showBackOnEdit) |||||
-| [_showCancelOnCreate_](#showCancelOnCreate) |||||
-| [_showCancelOnEdit_](#showCancelOnEdit) |||||
-| [_showForwardOnCreate_](#showForwardOnCreate) |||||
-| [_showForwardOnEdit_](#showForwardOnEdit) |||||
-| [_showForward_](#showForward) |||||
-| [_showBack_](#showBack) |||||
-| [_showCancel_](#showCancel) |||||
-| [_showForward_](#showForward) |||||
 | value | Yes | Any string | n/a | The value to be displayed on this list item. |
 | default | No | true, false | false | Whether or not this item is the default item in its containing list. If multiple items are marked as the default then the first such item will be used as the default |
 
@@ -714,10 +696,10 @@ Note that BelongsTo can also be used to express one-to-one relationships between
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -757,10 +739,10 @@ The LinksTo element is used to create a navigational jump from one form into ano
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
-| [_audioDescription_](#audioDescription) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
 | [_skipOnBack_](#skipOnBack) |||||
 | [_showOnCreate_](#showOnCreate) |||||
 | [_showOnEdit_](#showOnEdit) |||||
@@ -784,25 +766,7 @@ A Trigger is used to jump to a particular field in the form when the user presse
 
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
-| [_id_](#id) |||||
-| [_caption_](#caption) |||||
-| [_optional_](#optional) |||||
 | [_jump_](#jump) |||| The ID of the field to jump to when this trigger is activated. |
-| [_audioDescription_](#audioDescription) |||||
-| [_skipOnBack_](#skipOnBack) |||||
-| [_showOnCreate_](#showOnCreate) |||||
-| [_showOnEdit_](#showOnEdit) |||||
-| [_editable_](#editable) |||||
-| [_showBackOnCreate_](#showBackOnCreate) |||||
-| [_showBackOnEdit_](#showBackOnEdit) |||||
-| [_showCancelOnCreate_](#showCancelOnCreate) |||||
-| [_showCancelOnEdit_](#showCancelOnEdit) |||||
-| [_showForwardOnCreate_](#showForwardOnCreate) |||||
-| [_showForwardOnEdit_](#showForwardOnEdit) |||||
-| [_showForward_](#showForward) |||||
-| [_showBack_](#showBack) |||||
-| [_showCancel_](#showCancel) |||||
-| [_showForward_](#showForward) |||||
 | key, keys TODO | No | A list of keys in {BACK, SEARCH, HOME, VOLUME_DOWN, VOLUME_UP, VOLUME_MUTE}, separated by &#124;, or "ANY" | n/a | The key(s) that will activate this trigger when pressed |
 | fixedTimer | No | Any positive integer | No timeout | The duration (in seconds) to wait before enacting the specified jump. |
 
