@@ -552,7 +552,7 @@ A text box into which the user can type a string.
 | minLength | No | Any unsigned integer greater than or equal to 0 | 0 (if this field is optional), 1 (if this field is not optional) | The minimum number of characters that should be deemed an acceptable submission for this field. |
 | maxLength | No | Any unsigned positive integer | 128 | The maximum number of characters that should be deemed an acceptable submission for this field.|
 | multiLine | No | true, false | false | Whether or not the user's submission for this field may span multiple lines. |
-| defaultValue, initialValue TODO | No | Any string | Null if field is optional, empty string otherwise  | The default value to submit for this field if the user does not provide a response. |
+| defaultValue (_alias_: initialValue) | No | Any string | Null if field is optional, empty string otherwise  | The default value to submit for this field if the user does not provide a response. |
 | content | No | text, password, email, phonenumber, unsignedint, signedint, unsignedlong, signedlong, unsignedfloat, signedfloat, unsigneddouble, signeddouble | text | The content type that this field expects (this may alter how the user interacts with the field - for example, selecting a numerical content type may present a numerical keyboard rather than the usual alphanumeric). |
 | regex | No | A Java-syntax regular expression as a string | n/a | A regular expression against which to match the user's submission. If this attribute is provided, only submissions which match the regular expression will be accepted. |
 | autoCaps | No | none, all, words, sentences | none | The mode for auto-capitalising user submissions for this field: none (no auto-capitalisation), all (capitalise all characters), words (only capitalise letters at the start of words), sentences (only capitalise letters at the start of sentences) Note these are only applied if content = "text". |
@@ -583,7 +583,7 @@ A checkable (tickable) box which represents some true/false answer.
 | [_showBack_](#showBack) |||||
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
-| defaultValue, initialValue TODO | No | true, false | false | Whether or not to check this check box before the user has interacted with it. |
+| defaultValue | No | true, false | false | Whether or not to check this check box before the user has interacted with it. |
 
 
 <a name="List"></a>
@@ -770,6 +770,6 @@ A Trigger is used to jump to a particular field in the form when the user presse
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_jump_](#jump) |||| The ID of the field to jump to when this trigger is activated. |
-| key, keys TODO | No | A list of keys in {BACK, SEARCH, HOME, VOLUME_DOWN, VOLUME_UP, VOLUME_MUTE}, separated by &#124;, or "ANY" | n/a | The key(s) that will activate this trigger when pressed |
+| key (_alias_: keys) | No | A list of keys in {BACK, SEARCH, HOME, VOLUME_DOWN, VOLUME_UP, VOLUME_MUTE}, separated by &#124;, or "ANY" | n/a | The key(s) that will activate this trigger when pressed |
 | fixedTimer | No | Any positive integer | No timeout | The duration (in seconds) to wait before enacting the specified jump. |
 
