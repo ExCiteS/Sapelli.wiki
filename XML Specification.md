@@ -29,6 +29,7 @@ Specifications such as this one are often best understood by comparing them to a
       - [&lt;Audio&gt;](#Audio) - media field which captures audio recordings
       - [&lt;Photo&gt;](#Photo) - media field which captures photos
       - [&lt;Video&gt;](#Video) - media field which captures video recordings
+      - [&lt;Drawing&gt;](#Drawing) - media field which captures drawings made by the user
     - [&lt;Button&gt;](#Button) - field which represents a button the user can press
     - [&lt;Label&gt;](#Label) - field which represents a non-interactive text label
     - [&lt;Text&gt;](#Text) - field which allows a string of text to be captured
@@ -465,6 +466,44 @@ Allows for the collection of one or more videos.
 | useFrontCamera  | No       | true, false | false | Whether or not to use the device's front-facing camera (if it exists). |
 | startRecImg | No | Relative Path to Image File | n/a | Path to a file containing the custom image to be used for the "start recording" button. |
 | stopRecImg | No | Relative Path to Image File | n/a | Path to a file containing the custom image to be used for the "stop recording" button. |
+
+<a name="Drawing"></a>
+### &lt;Drawing&gt;
+
+Presents the user with a canvas onto which they can draw a picture (by dragging their finger along the device's touchscreen).
+
+| Attribute | Required | Values | Default value | Explanation |
+| --- | --- | --- | --- | --- |
+| [_id_](#id) |||||
+| [_caption_](#caption) (_alias_: [_label_](#caption)) |||||
+| [_optional_](#optional) |||||
+| [_jump_](#jump) |||||
+| [_description_](#description) (_alias_: [_desc_](#description)) |||||
+| [_skipOnBack_](#skipOnBack) |||||
+| [_showOnCreate_](#showOnCreate) |||||
+| [_showOnEdit_](#showOnEdit) |||||
+| [_editable_](#editable) |||||
+| [_showBackOnCreate_](#showBackOnCreate) |||||
+| [_showBackOnEdit_](#showBackOnEdit) |||||
+| [_showCancelOnCreate_](#showCancelOnCreate) |||||
+| [_showCancelOnEdit_](#showCancelOnEdit) |||||
+| [_showForwardOnCreate_](#showForwardOnCreate) |||||
+| [_showForwardOnEdit_](#showForwardOnEdit) |||||
+| [_showForward_](#showForward) |||||
+| [_showBack_](#showBack) |||||
+| [_showCancel_](#showCancel) |||||
+| [_showForward_](#showForward) |||||
+| [_max_](#max) |||||
+| [_review_](#review) |||||
+| [_discardImg_](#discardImg) |||| Also used to "wipe" the canvas before the user has saved a drawing. |
+| [_~~disableField~~_](#disableField) |||||
+| [_~~useNativeApp~~_](#useNativeApp) |||||
+| captureImg      | No       | Relative Path to Image File  | Image of a check mark | Path to a file containing the custom image to be used for the "confirm drawing" button. |
+| addDrawingImg | No | Relative Path to Image File | Image of a pencil | Path to a file containing the custom image to be used for the "add another drawing" button (only visible when the Drawing field has a [_max_](#max) larger than 1). |
+| canvasImg | No | Relative Path to Image File | Image of a pencil | Path to a file containing the custom image to be used on the background of the drawing canvas. |
+| canvasColor | No | Hex Colour String (e.g. #000000)      | #BABABA   (grey)| The colour of the drawing canvas as a hexadecimal #RRGGBB string. |
+| strokeColor | No | Hex Colour String (e.g. #000000)      | #000000   (black)| The colour of the paint stroke as a hexadecimal #RRGGBB string. |
+| strokeWidth | No | Any positive number (Float) | 20 | The width of the paint stroke. |
 
 <a name="Button"></a>
 ### &lt;Button&gt;
