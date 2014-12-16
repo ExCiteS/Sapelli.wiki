@@ -50,7 +50,7 @@ The container for all of the project's content. Nothing should be written before
 | id         | Yes      | Unsigned Integers (24 bit) | n/a           | ID for recognising this project. |
 | name       | Yes      | Any String                 | n/a           | Human-readable name of this project. |
 | format     | No       | Unsigned Integers          | 2             | The Sapelli XML version that was used to create this project. |
-| variant    | No       | Any String                 | n/a          | String used to further differenciate projects (beyond name and version). |
+| variant    | No       | Any String                 | n/a          | String used to further differentiate projects (beyond name and version). |
 | version    | No       | Any String                 | 0             | Version number of this project. |
 | startForm  | No       | Any String (id of an existing Form)  | (first form)  | The first form (of those specified in the project XML file) to be displayed to the user. If this attribute is not present then the first form will be displayed by default. |
 | defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying the project to the user (e.g. for text-to-speech synthesis). A warning will be produced if the project includes a feature that queries this attribute but the attribute was not specified. Note that languages can also be defined on a per-form basis. Languages are represented by a BCP-47 string whose validity can be checked [here](http://schneegans.de/lv/). |
