@@ -20,6 +20,7 @@ Specifications such as this one are often best understood by comparing them to a
     - [&lt;SMSUpload&gt;](#SMSUpload) - configure record upload through SMS
     - [&lt;Encryption&gt;](#Encryption) - settings for encrypting transmissions
 - [&lt;Form&gt;](#Form) - container for a single data collection form within a project
+  - [_Controls_](#Controls) - elements that allow the configuration of controls that persist during data collection
   - [_Fields_](#Fields) - abstract notion which allows a particular piece of data to be collected within a form
     - [&lt;Page&gt;](#Page) - field which allows multiple sub-fields to be displayed together on a page
     - [&lt;Choice&gt;](#Choice) field which allows the collection of a user's "choice" from a set of options
@@ -130,16 +131,34 @@ A Form element consists of one or more __fields__ and allows users to collect da
 | next <br/>_(formerly_ end_)_ | No       | loopform, exitapp, prevform           | loopform        | What to do once the user completes this form: start this form again ("loopform"), exit the application ("exitapp") or return to the previous form ("prevform"). |
 | saveSound <br/>_(formerly_ endSound_)_            | No       | Relative path to sound file           | null            | A relative path to the sound file that should be played when the user saves their input for this form. |
 | saveVibrate <br/>_(formerly_ endVibrate_)_          | No       | true, false                           | true            | Whether or not to make the device vibrate when the user saves their input for this form. |
-| forwardButtonImg      | No       | Relative Path to Forward Button Image | null            | A relative path to the image that should be used instead of the default "forward" button. |
-| forwardButtonDesc     | No       | any String                            | Forward         | A brief description of the "forward" button to be used in combination with the Audio Feeback or Android's accessibility support. |
-| cancelButtonImg       | No       | Relative Path to Cancel Button Image  | null            | A relative path to the image that should be used instead of the default "cancel" button. |
-| cancelButtonDesc      | No       | any String                            | Cancel          | A brief description of the "cancel" button to be used in combination with the Audio Feeback or Android's accessibility support. |
-| backButtonImg         | No       | Relative Path to Back Button Image    | null            | A relative path to the image that should be used instead of the default "back" button. |
-| backButtonDesc        | No       | any String                            | Back            | A brief description of the "back" button to be used in combination with the Audio Feeback or Android's accessibility support. |
-| controlBackgroundColor (_alias_: buttonBackgroundColor) | No       | Hex Colour String (e.g. #000000)      | #BABABA   (light grey)| The colour of the background for the control buttons (back, forward, cancel) as a hexadecimal #RRGGBB string
+| <a name="controlBackgroundColor"></a>controlBackgroundColor (_alias_: buttonBackgroundColor) | No       | Hex Colour String (e.g. #000000)      | #BABABA   (light grey)| The colour of the background for the control buttons (back, forward, cancel) as a hexadecimal #RRGGBB string
 | shortcutImage         | No       | Relative Path to Shortcut Button Image| null            | A relative path to the image file that should be used as a project shortcut for Android's Home Launcher or for Sapelli Launcher. Only the image of the first form in a project file will be used as a shortcut.
 | singlePage            | No       | true, false                           | false           | Whether or not all of the fields included in this form should be displayed on a single page. The default behaviour is to use a different page for every defined field, for instance a Choice field will occupy a full page and so will a Text field. |
 | defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying this particular form to the user (e.g. for text-to-speech synthesis). Setting this attribute will override the global project language. Languages are represented by a BCP-47 string whose validity can be checked [here](http://schneegans.de/lv/). |
+
+<a name="Controls"></a>
+### _Controls_
+
+Every Sapelli project has three control buttons that (except in special cases) will persist at the top of the screen throughout the entirety of the data collection process. These three controls are:
+
+- __&lt;Back&gt;__ - a "back" button that allows the user to return to the previous field in the form (or the previous form, if the current field is the first in the current form)
+- __&lt;Cancel&gt;__ - a "cancel" button that allows the user to discard any data that has been collected for this form record, and return to the start of the current form
+- __&lt;Forward&gt;__ - a "forward" button that allows the user to navigate forwards through the sequence of fields in the form (but not through to the next form)
+
+All three of these controls will be created regardless of what is specified in the project's XML file. However, their form-specific configuration can be altered by specifying the values of various attributes within their element tags - for example the code
+```
+<Back backgroundColor="#FF0000" img="back.png" description="Press this button to go back" />
+```
+declares that within this form, whenever the "back" button is displayed it will have a background colour of red (#FF00000 is the hexadecimal representation of a bright red), it will use the image found at `img/back.png` as its icon and its audio description will speak the phrase "Press this button to go back".
+
+Each of these attributes is shared by all three control types. If the same control type is defined more than once, only the first definition will be considered. Note that setting an individual control's background colour will override any colour attribute specified in the form's [_controlBackgroundColor_](#controlBackgroundColor) attribute.
+
+| Attribute        | Required    | Values                                 | Default Value | Explanation        |
+|-----------------|-------------|----------------------------------------|---------------|--------------------|
+| img             | No          | Relative Path to an Image File | &lt;Back&gt;: left-pointing arrow; &lt;Cancel&gt;: cross; &lt;Forward&gt;: right-pointing arrow | The image to display on this control button |
+| backgroundColor | No          | Hex Colour String (e.g. #000000)  | #BABABA (grey)      | Background colour for this control button, expressed as a hexadecimal #RRGGBB string. |
+| description (_alias_: desc) | No | Either a string to synthesise to speech or a relative path to an audio file in the snd/ folder | &lt;Back&gt;: "Back"; &lt;Cancel&gt;: "Cancel"; &lt;Forward&gt;: "Forward" | A description that corresponds to this control, that will be played according to the form's audio description attribute or according to Android's accessibility settings. |
+
 
 <a name="Fields"></a>
 ### _Fields_
