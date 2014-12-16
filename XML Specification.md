@@ -37,6 +37,11 @@ Specifications such as this one are often best understood by comparing them to a
       - [&lt;Item&gt;](#Item) - field which represents a single list item
     - [&lt;Multilist&gt;](#Multilist) - field which represents a hierarchical list of items
   - [_Advanced form components_](#Advanced) - other components of a form that do not directly correspond to data fields
+      - [&lt;BelongsTo&gt;](#BelongsTo) - express a "belongs-to" relationship between instances of forms
+      - [&lt;Constraint&gt;](#Constraint) - filter a set of forms based on a condition
+      - [&lt;LinksTo&gt;](#LinksTo) - jump from the current form to some separate "foreign" form
+      - [&lt;Trigger&gt;](#Trigger) - declare that a certain action occur when a button is pressed or after a timeout
+
 
 
 <br/><br/><br/>
