@@ -36,7 +36,7 @@ Specifications such as this one are often best understood by comparing them to a
     - [&lt;Check&gt;](#Check) - field which represents a 'true'/'false' check box the user can check
     - [&lt;List&gt;](#List) - field which represents a flat list of items
       - [&lt;Item&gt;](#Item) - field which represents a single list item
-    - [&lt;Multilist&gt;](#Multilist) - field which represents a hierarchical list of items
+    - [&lt;MultiList&gt;](#MultiList) - field which represents a hierarchical list of items
   - [_Advanced form components_](#Advanced) - other components of a form that do not directly correspond to data fields
       - [&lt;BelongsTo&gt;](#BelongsTo) - express a "belongs-to" relationship between instances of forms
       - [&lt;Constraint&gt;](#Constraint) - filter a set of forms based on a condition
@@ -633,8 +633,8 @@ A field that allows the user to select an [Item](#Item) from a flat (non-hierarc
 | [_showForward_](#showForward) |||||
 | preSelectDefault | No | true, false | true | Whether or not to automatically select the default item before the user has interacted with the list. |
 
-<a name="Multilist"></a>
-### &lt;Multilist&gt;
+<a name="MultiList"></a>
+### &lt;MultiList&gt;
 A field that allows the user to select an [Item](#Item) from a hierarchical list of options. An example of a hierarchical list is as follows:
 
 "Where do you live?"
