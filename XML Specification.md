@@ -713,7 +713,7 @@ As with other types of field, it is possible to jump to a BelongsTo simply by se
 <Argument param="edit" value="true"/>
 ```
 
-Note that BelongsTo can also be used to express one-to-one relationships between form instances by setting the _hold_ attribute to false (see below).
+Note that BelongsTo can also be used to express one-to-one relationships between form instances by setting the [_remember_](#remember) attribute to false.
 
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
@@ -737,7 +737,7 @@ Note that BelongsTo can also be used to express one-to-one relationships between
 | [_showCancel_](#showCancel) |||||
 | [_showForward_](#showForward) |||||
 | form | Yes | The ID of a different form | n/a | The ID of the form to which this one "belongs" (e.g. the "pet" form belongs to the "pupil" form). |
-| remember (_alias_: hold) | No | true, false | false | Whether or not an instance of the "owning" form (e.g. "pupil") should be remembered. If "true", any submissions of the "owned" form (e.g. "pet") will be associated with the same instance of the owning form until the user explicitly requests that a new instance of the owning form be created (a one-to-many relationship). If "false" the user will be prompted to create a new instance of the "owning" form each time they start a new instance of the "owned" form (a one-to-one relationship). |
+| <a name="remember"></a> remember (_alias_: hold) | No | true, false | false | Whether or not an instance of the "owning" form (e.g. "pupil") should be remembered. If "true", any submissions of the "owned" form (e.g. "pet") will be associated with the same instance of the owning form until the user explicitly requests that a new instance of the owning form be created (a one-to-many relationship). If "false" the user will be prompted to create a new instance of the "owning" form each time they start a new instance of the "owned" form (a one-to-one relationship). |
 
 <a name="Constraint"></a>
 ### &lt;Constraint&gt;
