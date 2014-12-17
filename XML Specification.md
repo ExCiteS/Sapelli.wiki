@@ -1,4 +1,4 @@
-# XML Reference (version 2)
+# XML Specification (version 2)
 
 #### NOTE: Subject to change until final Sapelli v2.0 release
 
