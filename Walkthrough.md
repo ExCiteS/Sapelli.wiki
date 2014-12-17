@@ -107,8 +107,7 @@ The hierarchical nature of a decision tree corresponds well to the hierarchical 
 
 The nested `Choice` elements in our example project corresponds to the following decision tree:
 
-TODO add decision tree diagram
-
+![Diagram of the Transport Demo decision tree](https://github.com/ExCiteS/Sapelli/blob/master/Documentation/XML%20format/Examples/Transport%20Demo%20Overview.png)
 <a name="transport"></a>
 ### Transport Demo: PROJECT.xml
 
