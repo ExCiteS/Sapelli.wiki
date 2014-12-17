@@ -59,7 +59,7 @@ The container for all of the project's content. Nothing should be written before
 | variant    | No       | Any String                 | n/a          | String used to further differentiate projects (beyond name and version). |
 | version    | No       | Any String                 | 0             | Version number of this project. |
 | startForm  | No       | Any String (id of an existing Form)  | (first form)  | The first form (of those specified in the project XML file) to be displayed to the user. If this attribute is not present then the first form will be displayed by default. |
-| defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying the project to the user (e.g. for text-to-speech synthesis). A warning will be produced if the project includes a feature that queries this attribute but the attribute was not specified. Note that languages can also be defined on a per-form basis. [Read more on declaring languages.](#Declaring Languages) |
+| defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying the project to the user (e.g. for text-to-speech synthesis). A warning will be produced if the project includes a feature that queries this attribute but the attribute was not specified. Note that languages can also be defined on a per-form basis. [Read more on declaring languages.](Declaring Languages) |
 
 <a name="Configuration"></a>
 ### &lt;Configuration&gt;
@@ -134,7 +134,7 @@ A Form element consists of one or more __fields__ and allows users to collect da
 | <a name="controlBackgroundColor"></a>controlBackgroundColor (_alias_: buttonBackgroundColor) | No       | Hex Colour String (e.g. #000000)      | #BABABA   (light grey)| The colour of the background for the control buttons (back, forward, cancel) as a hexadecimal #RRGGBB string
 | shortcutImage         | No       | Relative Path to Shortcut Button Image| null            | A relative path to the image file that should be used as a project shortcut for Android's Home Launcher or for Sapelli Launcher. Only the image of the first form in a project file will be used as a shortcut.
 | singlePage            | No       | true, false                           | false           | Whether or not all of the fields included in this form should be displayed on a single page. The default behaviour is to use a different page for every defined field, for instance a Choice field will occupy a full page and so will a Text field. |
-| defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying this particular form to the user (e.g. for text-to-speech synthesis). [Read more on declaring languages.](#Declaring Languages) |
+| defaultLanguage | No | A string representing a language according to the BCP-47 syntax (e.g. "fr-CA" for Canadian French) | en (English) | The language to use when displaying this particular form to the user (e.g. for text-to-speech synthesis). [Read more on declaring languages.](Declaring Languages) |
 
 <a name="Controls"></a>
 ### _Controls_
