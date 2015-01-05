@@ -1,4 +1,4 @@
-The latest version of the Sapelli data collection application includes support for audio feedback. This feature enables descriptions of various items on the display to be spoken aloud by the data collection advice, to further aid the user's understanding of the interface.
+The latest version of the Sapelli data collection application includes support for audio feedback. This feature enables descriptions of various items on the display to be spoken aloud by the data collection application, to further aid the user's understanding of the interface.
 
 Form designers who wish to use audio feedback during data collection can choose to pre-record descriptions of interface items, or to instead type the description in plain text so that it will be synthesised by the Android operating system. Designers must be aware that Android will only be able to synthesise languages which are widely spoken within the OS's user base.
 
