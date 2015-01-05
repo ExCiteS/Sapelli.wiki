@@ -1,4 +1,4 @@
-[Jump attributes](XML-specification#jump) are conventionally used in order to manipulate the control flow of a data collection project, so that the user may visit various fields out of their usual sequence. However, Sapelli also supports a set of "special jumps" which enact more unusual behaviour and require further explanation.
+[Jump attributes](XML-specification#jump) are conventionally used in order to manipulate the control flow of a data collection project, so that the user may visit various fields within a form out of their usual sequence. However, Sapelli also supports a set of "special jumps" which enact more unusual behaviour and require further explanation.
 
 All special jumps are prefixed by an underscore and written in capital letters (to differentiate them visually from regular field IDs). There are five special jumps in total:
 
