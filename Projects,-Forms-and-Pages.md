@@ -14,7 +14,9 @@ Since a Page displays multiple fields on a single screen, it is sometimes necess
 
 ![A Choice field displayed as part of a Page](https://github.com/ExCiteS/Sapelli/blob/master/Documentation/Screenshots/Choice%20field%20on%20page.png)
 _**Left**: a Choice field preceded by two Text fields which the user is yet to enter._
+
 _**Centre**: clicking the Choice field's Page representation takes the user to the full-screen decision tree._
+
 _**Right**: the user selects a leaf of the decision tree and is returned to the Page, but can see the selection they have made for the Choice field._
 
 Other fields, such as Text fields, have a more obvious Page representation and thus can be manipulated without leaving the Page screen:
