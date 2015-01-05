@@ -13,7 +13,7 @@ A **Project** contains one or more **Forms**. Each **Form** contains one or more
 Since a Page displays multiple fields on a single screen, it is sometimes necessary that the appearance of each such field is altered to fit this new constraint. Often, the page-specific representation of a field will appear as a button which, when clicked, takes the user to the traditional full-screen representation of that field. Once an appropriate piece of data has been collected for this field the user is returned to the containing Page. An attempt is made to reflect the data that has been submitted for such a field in its Page representation so that the user does not have to re-enter the field to confirm their answer - an example of this can be seen in Choice fields, which display a small pictorial or textual representation of the user's choice:
 
 ![A Choice field displayed as part of a Page](https://github.com/ExCiteS/Sapelli/blob/master/Documentation/Screenshots/Choice%20field%20on%20page.png)
-_**Left**: a Choice field preceded by two Text fields which the user is yet to enter._
+_**Left**: Two Text fields and a Choice field, which the user is yet to enter._
 
 _**Centre**: clicking the Choice field's Page representation takes the user to the full-screen decision tree._
 
