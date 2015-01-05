@@ -113,25 +113,25 @@ The nested `Choice` elements in our example project corresponds to the following
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<SapelliCollectorProject id="1234" defaultLanguage="en-GB" name="Transport Demo" version="2.2">
+<SapelliCollectorProject id="1234" defaultLanguage="en-GB" name="Transport Demo" version="2.3">
   <Configuration>
     <Logging enabled="true" />
   </Configuration>
   <Form id="Survey">
     <Choice id="TransportMode" cols="1">
-      <Choice img="private.svg" value="Private">
-        <Choice img="motorised.svg" value="Motorised" rows="3">
+      <Choice img="private.svg">
+        <Choice img="motorised.svg" rows="3">
           <Choice img="car.svg" value="Car"/>
           <Choice img="motorcycle.svg" value="Motorcycle"/>
           <Choice img="scooter.svg" value="Scooter"/>
         </Choice>
-        <Choice img="unmotorised.svg" value="Unmotorised" rows="3">
+        <Choice img="unmotorised.svg" rows="3">
           <Choice img="bicycle.svg" value="Bicycle"/>
           <Choice img="skateboard.svg" value="Skateboard"/>
           <Choice img="walking.svg" value="Walking" jump="Position"/>
         </Choice>
       </Choice>
-      <Choice img="public.svg" value="Public" cols="2">
+      <Choice img="public.svg" cols="2">
         <Choice img="bus.svg" value="Bus"/>
         <Choice img="tram.svg" value="Tram"/>
         <Choice img="subway.svg" value="Subway"/>
