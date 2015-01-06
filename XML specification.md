@@ -552,7 +552,7 @@ A text box into which the user can type a string.
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) (_alias_: [_label_](#caption)) | Yes ||| The field caption is used to populate the text box before the user has interacted with it. |
+| [_caption_](#caption) (_alias_: [_label_](#caption)) | No ||| The field caption is used as a label for the text box. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_description_](#description) (_alias_: [_desc_](#description)) |||||
@@ -586,7 +586,7 @@ A checkable (tickable) box which represents some true/false answer.
 | Attribute | Required | Values | Default value | Explanation |
 | --- | --- | --- | --- | --- |
 | [_id_](#id) |||||
-| [_caption_](#caption) (_alias_: [_label_](#caption)) | Yes ||| The field caption is used as the check box's text label. |
+| [_caption_](#caption) (_alias_: [_label_](#caption)) | No ||| The field caption is used as a label for the check box. |
 | [_optional_](#optional) |||||
 | [_jump_](#jump) |||||
 | [_description_](#description) (_alias_: [_desc_](#description)) |||||
