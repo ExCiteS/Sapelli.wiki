@@ -4,10 +4,8 @@
 
 1. Edit or create `CollectorAndroid/beta-notes.txt` to list changes since last release.
 2. Edit the version in `build.gradle` to the correct version e.g. 2.0.0-beta-X
-3. Commit to git (message: _Released test build v2.0.0-beta-X_ + contents of `beta-notes.txt`)
-4. Tag that commit with tag _v2.0.0-beta-X_
-5. Run in the root directory: gradlew releaseSapelliCollector
-(this does a full release build and uploads the APK to Fabric)
+5. Run in the root directory: gradlew releaseSapelliCollector.
+This will do full release build and uploads the APK to Fabric, commit the changes on git and tag the commit with the version.
 7. Push to github, including tags
 8. Create a new release on github based on the _v2.0.0-beta-X_ tag and attach the apk to it (take it from your local mvn repository: `CollectorAndroid\build\outputs\apk\sapelli-collector-android-2.0.0-beta-X-release.apk`)
 9. Release the same APK file on Google Play
