@@ -9,7 +9,7 @@ This will do full release build and uploads the APK to Fabric, commit the change
 7. Push to github, including tags
 8. Create a new release on github based on the _v2.0.0-beta-X_ tag and attach the apk to it (take it from the dir: `CollectorAndroid\build\outputs\apk\sapelli-collector-android-2.0.0-beta-X-release.apk`)
 9. Release the same APK file on Google Play
-10. Edit the version in `build.gradle` to the correct `upgrade 2.0.0-SNAPSHOT` (!!!)
+10. Edit the version in `build.gradle` to the correct `2.0.0-SNAPSHOT` (!!!)
 11. Commit to git (message: _Changed version to 2.0.0-SNAPSHOT to open development of v2.0.0-beta-X+1_)
 12. Push to github
 
