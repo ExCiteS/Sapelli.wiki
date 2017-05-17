@@ -4,6 +4,7 @@
 
 1. Edit or create `CollectorAndroid/beta-notes.txt` to list changes since last release.
 2. Edit the version in the root `build.gradle` to the correct version e.g. 2.0.0-beta-X
+1. Ensure that Sapelli builds correctly by running: `gradlew assembleRelease`
 5. Run in the root directory: `gradlew releaseSapelliCollector`.
 This will do full release build and uploads the APK to Fabric, commit the changes on git and tag the commit with the version.
 7. Push to github, including tags
